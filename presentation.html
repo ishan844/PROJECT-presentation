@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Instrumentation System for Agricultural Products — 7th Sem Presentation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="presentation.css">
+</head>
+<body>
+
+    <div class="deck-progress-track">
+        <div class="deck-progress-fill" id="deckProgressFill"></div>
+    </div>
+
+    <div class="presentation-deck" id="presentationDeck">
+
+        <!-- =================================================================
+             SLIDE 01: FORMAL TITLE SLIDE
+             ================================================================= -->
+        <section class="main-screen active" data-title="Title & Team">
+            <div class="content-wrapper centered">
+                <div class="title-card-shell">
+                    <div class="du-header-row">
+                        <img src="assets/report/du_logo.jpg" alt="University of Delhi" class="du-logo">
+                        <div class="du-meta">
+                            <strong>Faculty of Technology • University of Delhi</strong>
+                            Department of Electrical Engineering • B.Tech 7th Semester (December 2026)
+                        </div>
+                    </div>
+
+                    <h1 class="hero-main-title">
+                        Smart Instrumentation System for <span class="accent-text">Agricultural Products</span>
+                    </h1>
+                    <p class="hero-sub-italic">An Electrical Impedance-Based Method for Non-Destructive Freshness Assessment</p>
+
+                    <div class="formal-grid">
+                        <div>
+                            <div class="field-label">Submitted By (Combined Experimental Studies)</div>
+                            <div class="team-pair-group">
+                                <div class="pair-box">
+                                    <span class="pair-tag">Study A • Tomato (100 pts)</span>
+                                    <ul>
+                                        <li>Abhay Varshney <span>Roll No. 23295918019</span></li>
+                                        <li>Md. Ishan <span>Roll No. 23295918022</span></li>
+                                    </ul>
+                                </div>
+                                <div class="pair-box">
+                                    <span class="pair-tag">Study B • Grape (60 pts)</span>
+                                    <ul>
+                                        <li>Aditya Gaur <span>Roll No. 23295918045</span></li>
+                                        <li>Akhil Kumar Singh <span>Roll No. 23295918046</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="supervisor-col">
+                            <div>
+                                <div class="field-label">Under the Guidance of</div>
+                                <p style="font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; color: var(--text-dark);">Dr. Ujjal Sur</p>
+                                <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0.2rem;">Assistant Professor, Department of Electrical Engineering</p>
+                            </div>
+                            <div style="padding-top: 0.85rem; border-top: 1px dashed var(--card-border);">
+                                <p style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-subtle);">
+                                    INSTRUMENTATION: SCIENTIFIC SM6026 PRECISION LCR METER • 1.0 kHz – 100.0 kHz
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 02: VISUAL HOOK — SURFACE ILLUSION VS INTERNAL CHANGE
+             ================================================================= -->
+        <section class="main-screen" data-title="The Hidden Decay Problem">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT I • MOTIVATION <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">External Appearance Hides <span class="accent-text">Internal Decay</span></h2>
+                    </div>
+                    <span class="chapter-pill">Chapter 1.1</span>
+                </div>
+
+                <div class="apple-hook-layout">
+                    <div class="image-comparison">
+                        <img src="assets/rotten_apple_aligned.png" alt="Internal Decay" class="img-background">
+                        <img src="assets/fresh_apple Background Removed.png" alt="Fresh Exterior" class="img-foreground" id="appleForeground">
+                        <input type="range" min="0" max="100" value="65" class="comparison-slider" id="compareSlider" aria-label="Drag to reveal internal state">
+                        <div class="slider-line" id="appleSliderLine">
+                            <div class="slider-button">↔</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div class="card warm">
+                            <span class="card-tag orange">Post-Harvest Reality</span>
+                            <h3 class="card-title">Quality Degrades Long Before Skin Blemishes Appear</h3>
+                            <p class="card-text">
+                                Immediately after harvest, fruits and vegetables undergo continuous physiological changes: <strong>moisture transpiration, turgor loss, cellular ageing, and membrane breakdown</strong>.
+                            </p>
+                        </div>
+                        <div class="card">
+                            <span class="card-tag">Why Conventional Checks Miss It</span>
+                            <ul class="clean-list">
+                                <li><strong>Visual & sensory sorting</strong> is subjective and only catches late-stage surface shrivelling or browning.</li>
+                                <li><strong>Cutting / penetrometry / Brix refractometry</strong> destroys the sample—making longitudinal monitoring of the same fruit impossible.</li>
+                                <li><strong>Goal:</strong> Track internal moisture & cellular shifts <em>non-destructively</em> using low-amplitude AC electrical signals.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 03: POST-HARVEST LOSSES & ASSESSMENT BOTTLENECKS
+             ================================================================= -->
+        <section class="main-screen" data-title="Why Existing Methods Fail">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT I • PROBLEM LANDSCAPE <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">The Gap in Non-Invasive <span class="accent-text">Quality Sensing</span></h2>
+                        <p class="slide-lead">Why neither manual inspection nor expensive optical lab imaging solves rapid, non-destructive produce monitoring.</p>
+                    </div>
+                    <span class="chapter-pill">Chapter 1.1 – 1.2</span>
+                </div>
+
+                <div class="kpi-row">
+                    <div class="kpi-box">
+                        <div class="kpi-label">Perishable Crop Loss (India)</div>
+                        <div class="kpi-val">11.6<span class="accent">%</span> – 15.1<span class="accent">%</span></div>
+                        <div class="kpi-sub">Tomato (~11.6%) to Guava (15.05%) lost post-harvest (NABCONS/MoFPI)</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-label">Annual Economic Drain</div>
+                        <div class="kpi-val"><span class="accent">₹</span>926 Billion</div>
+                        <div class="kpi-sub">Post-harvest agricultural value lost annually across supply chains</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-label">Grape Water Content</div>
+                        <div class="kpi-val">80<span class="accent">%</span> – 84<span class="accent">%</span></div>
+                        <div class="kpi-sub">Non-climacteric berries lose turgor rapidly once detached from vine</div>
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="card-tag">01 • Traditional Destructive</span>
+                        <h3 class="card-title">Brix, Titration & Slicing</h3>
+                        <p class="card-text">Requires puncturing or crushing fruit tissue. Renders tested items unsaleable and cannot follow the <strong>same specimen</strong> across storage days.</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-tag">02 • Advanced Lab Imaging</span>
+                        <h3 class="card-title">HSI, Raman, MRI & Thermal</h3>
+                        <p class="card-text">Non-invasive, but suffers from <strong>bulky hardware, high cost, slow acquisition</strong>, environmental interference, and lack of universal spectral signatures.</p>
+                    </div>
+                    <div class="card warm accent-outline">
+                        <span class="card-tag orange">03 • Bioimpedance Spectroscopy</span>
+                        <h3 class="card-title">Electrical Impedance (BIS)</h3>
+                        <p class="card-text">Probes <strong>electrical conductivity (σ)</strong> and <strong>permittivity (ε)</strong> directly across intact skin—fast, non-destructive, and compact-hardware friendly.</p>
+                    </div>
+                </div>
+
+                <div class="bottom-strip">
+                    <span class="strip-pill">Core Thesis</span>
+                    <span>Physicochemical shifts during storage directly alter <strong>parallel capacitance (Cp)</strong>, <strong>parallel resistance (Rp)</strong>, and <strong>complex impedance (Z)</strong>.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 04: OVERALL TWO-SEMESTER PROJECT ARCHITECTURE
+             ================================================================= -->
+        <section class="main-screen" data-title="Two-Stage Project Scope">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT I • PROJECT PROPOSAL & SCOPE <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Two-Semester <span class="accent-text">Execution Roadmap</span></h2>
+                        <p class="slide-lead">Clear separation between our verified 7th-semester instrumentation baseline and our 8th-semester portable ML system.</p>
+                    </div>
+                    <span class="chapter-pill">Chapter 1.3 & Ch. 10</span>
+                </div>
+
+                <div class="grid-2" style="flex: 1;">
+                    <div class="card warm accent-outline">
+                        <span class="card-tag orange">Stage 1 • 7th Semester (Completed & Reported Here)</span>
+                        <h3 class="card-title">Foundational LCR Spectroscopy & Impedance Analysis</h3>
+                        <ul class="clean-list">
+                            <li><strong>Biophysical Modeling:</strong> Plant cell ECF–Membrane–ICF parallel RC representation across low (1 kHz) and high (100 kHz) frequencies.</li>
+                            <li><strong>IEEE Literature Benchmarking:</strong> Review of fractional-order oscillator (FOCO) and Cole-impedance biosensors [1–5].</li>
+                            <li><strong>160 Verbatim SM6026 LCR Measurements:</strong>
+                                <br>• <strong>Tomato Study:</strong> 2 samples (Big & Hard) × 5 days × 10 freqs = <strong>100 pts</strong>.
+                                <br>• <strong>Grape Study:</strong> 1 green grape × 6 dates (11 days) × 10 freqs = <strong>60 pts</strong>.
+                            </li>
+                            <li><strong>Analytical Complex Impedance:</strong> Exact derivation of <span class="mono">|Z|, θ, Z′, Z″, D</span> and biophysical trend interpretation.</li>
+                            <li><strong>Operator UI Mockup:</strong> Visual interface concept previewing how future operators will consume scans.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-tag">Stage 2 • 8th Semester (Planned Final Execution)</span>
+                        <h3 class="card-title">Multi-Produce Database, Portable Hardware & ML</h3>
+                        <ul class="clean-list">
+                            <li><strong>Large Multi-Sample Cohorts:</strong> 30–50 samples per batch across tomatoes, grape cultivars, apples, bananas, and vegetables.</li>
+                            <li><strong>Ground-Truth Co-Logging:</strong> Pairing LCR sweeps with gravimetric moisture/mass loss, Brix sugar assays, and puncture firmness.</li>
+                            <li><strong>Seasonal & Climate Compensation:</strong> Continuous ambient temperature and humidity logging across storage regimes.</li>
+                            <li><strong>Standardized Portable Hardware:</strong> Spring-loaded constant-pressure electrode fixture + compact <span class="mono">AD5933/AD5940</span> or FOCO front-end.</li>
+                            <li><strong>Supervised ML Engine (k-NN / Regression):</strong> Automated freshness-stage classification & shelf-life prediction integrated into the live app.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bottom-strip">
+                    <span class="strip-pill">Transparency Note</span>
+                    <span>In strict alignment with both submitted reports, <strong>no AI/ML accuracy or commercial grading claims</strong> are made in 7th Semester—ML & multi-fruit scaling belong to Stage 2.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 05: CELLULAR BIOPHYSICS & EQUIVALENT RC CIRCUIT
+             ================================================================= -->
+        <section class="main-screen" data-title="Cellular Biophysics & RC Model">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT I • BIOPHYSICAL MECHANICS <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">The Plant Cell as a <span class="accent-text">Parallel RC Network</span></h2>
+                        <p class="slide-lead">How extracellular fluid, intracellular cytoplasm, and phospholipid bilayers govern frequency-dependent conduction.</p>
+                    </div>
+                    <span class="chapter-pill">Chapter 2.1 – 2.4</span>
+                </div>
+
+                <div class="split-asym" style="flex: 1;">
+                    <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+                        <div class="card">
+                            <span class="card-tag">Three Functional Compartments</span>
+                            <ul class="clean-list">
+                                <li><strong>ECF & ICF (Ionic Conductors):</strong> Aqueous extracellular space and vacuole-rich cytoplasm contain dissolved ions (<span class="mono">K⁺</span>, tartaric/malic organic acids) that conduct AC ohmically (<span class="mono">R_ecf, R_icf</span>).</li>
+                                <li><strong>Cell Membrane (Dielectric Capacitor):</strong> Thin (~7–10 nm) insulating phospholipid bilayer separating ECF & ICF stores charge as <span class="mono">C_membrane</span>.</li>
+                            </ul>
+                        </div>
+
+                        <div class="eq-box">
+                            <div class="eq-label">Frequency-Dependent Capacitive Reactance (Eq. 2.1–2.3)</div>
+                            X_C = 1 / (2π f C)<br>
+                            • Low f (~1 kHz): X_C very high → R_low ≈ R_ecf (ECF path only)<br>
+                            • High f (~100 kHz): X_C → 0 → R_∞ = R_ecf ∥ (R_icf + R_membrane)
+                        </div>
+
+                        <div class="card warm">
+                            <span class="card-tag orange">Competing Post-Harvest Shifts</span>
+                            <p class="card-text">
+                                <strong>Membrane senescence</strong> reduces charge storage (<span class="mono">Cp ↓</span>). While wet ruptured rot leaks ions (<span class="mono">R_ecf ↓</span>), <strong>open-room transpirational dehydration & cuticular drying</strong> constrict ionic paths and drive <span class="mono">Rp ↑</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="figure-frame">
+                        <img src="assets/report/plant_cell_rc_model.jpg" alt="Equivalent Electrical Model of a Biological Plant Cell" style="max-height: 390px;">
+                        <p class="figure-caption">
+                            <strong>Report Figure 2.1:</strong> Simplified plant cell biological structure and its equivalent parallel RC network model. <em>(Phase 2 slot: interactive 1 kHz vs 100 kHz current-flow toggle)</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 06: LITERATURE REVIEW — IEEE PRIOR ART
+             ================================================================= -->
+        <section class="main-screen" data-title="IEEE Literature Review">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT I • LITERATURE SURVEY <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Grounded in Peer-Reviewed <span class="accent-text">IEEE Prior Art</span></h2>
+                        <p class="slide-lead">Four recent IEEE Instrumentation & Measurement / Sensors studies plus Cole’s foundational membrane model.</p>
+                    </div>
+                    <span class="chapter-pill">Chapter 3 • Table 3.1</span>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <span class="card-tag orange">[1] Tapadar & Adhikary • IEEE I2MTC (2023)</span>
+                        <h3 class="card-title">Inductor-less FO Low-Pass Notch Filter</h3>
+                        <p class="card-text">RC-ladder fractor + grounded GIC (D-element) for ECG conditioning. Achieved <strong>105.8 dB (sim) / 75 dB (expt)</strong> attenuation at 50 Hz with <strong>Q up to 127</strong> (tunable 35 Hz–20 kHz).</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-tag orange">[2] Tapadar, Roy & Adhikary • IEEE TIM (2024)</span>
+                        <h3 class="card-title">Modified Colpitts Oscillator + Lossy Fractor</h3>
+                        <p class="card-text">Embeds a single-dispersion Cole bio-impedance element [5] in the feedback loop for disposable paper–urease water urea sensing: <strong>r = 0.96</strong> across 1 mg/dL–1 g/dL, sensitivity <strong>−58 kHz/decade</strong>.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-tag orange">[3] Tapadar, Roy & Adhikary • IEEE TIM (2025)</span>
+                        <h3 class="card-title">Modified FOCO for Banana Ripe-Stage Detection</h3>
+                        <p class="card-text">Intact banana connected as lossy RFR element; oscillation drops from <strong>~111 kHz (Green) to ~30 kHz (Decay)</strong>. Achieved <strong>94.4% F1</strong> (4 stages) and <strong>82.5% F1</strong> for ripe-hour prediction.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-tag orange">[4] Tapadar, Roy & Adhikary • IEEE Sensors Lett. (2024)</span>
+                        <h3 class="card-title">FOCO Mango Classification (Chausa & Banganapalle)</h3>
+                        <p class="card-text">Fruit modelled as R–CPE Cole element in oscillator loop; calibrated against peel colour, firmness & ethylene. Precision/recall <strong>0.83 (Chausa)</strong> & <strong>0.85 (Banganapalle)</strong>, <strong>r = −0.94</strong> vs ripening hours.</p>
+                    </div>
+                </div>
+
+                <div class="bottom-strip">
+                    <span class="strip-pill">Our Step First</span>
+                    <span>Prior papers embed fruit into custom oscillators; <strong>our study first records the direct 10-point Cp–Rp spectrum on a precision SM6026 LCR meter</strong> as the verified foundation.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 07: INSTRUMENTATION — SCIENTIFIC SM6026 LCR METER
+             ================================================================= -->
+        <section class="main-screen" data-title="SM6026 LCR Instrumentation">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT II • HARDWARE & SWEEP MODE <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Scientific SM6026 <span class="accent-text">Precision LCR Meter</span></h2>
+                        <p class="slide-lead">4-terminal Kelvin sensing and automated 10-frequency sequential list sweeps in parallel RC mode.</p>
+                    </div>
+                    <span class="chapter-pill">Chapter 4 & 5.1–5.3</span>
+                </div>
+
+                <div class="split-asym" style="flex: 1;">
+                    <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+                        <div class="card">
+                            <span class="card-tag orange">Instrument Configuration (Table 4.1)</span>
+                            <ul class="clean-list">
+                                <li><strong>Auto-Balancing Bridge + Phase Detector:</strong> Applies small-signal sinusoidal AC voltage and extracts complex admittance in <strong>Parallel Mode (<span class="mono">Cp – Rp</span>)</strong>.</li>
+                                <li><strong>4-Terminal Kelvin Fixture (<span class="mono">SMA26011AS</span>):</strong> Gold-plated <span class="mono">HPOT / LPOT</span> clips minimize lead inductance and parasitic contact resistance.</li>
+                                <li><strong><span class="mono">LIST SWEEP DISP (MODE: SEQ)</span>:</strong> Steps through 10 pre-programmed frequencies automatically (<span class="mono">CMP: P</span> status), photographed directly off LCD to prevent transcription rounding.</li>
+                            </ul>
+                        </div>
+
+                        <div class="eq-box">
+                            <div class="eq-label">10 Programmed Sweep Frequencies</div>
+                            1.000 • 1.500 • 2.000 • 2.500 • 3.000 • 3.500 • 4.000 • 4.500 • 5.000 • 100.0 kHz<br>
+                            <span style="font-size: 0.78rem; color: var(--text-subtle);">Dense 0.5 kHz resolution in low-frequency membrane band + 100 kHz β-dispersion anchor</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                        <div class="figure-frame" style="padding: 0.65rem;">
+                            <img src="assets/report/sm6026_front_panel.jpg" alt="SM6026 Front Panel Architecture" style="max-height: 165px;">
+                            <span class="figure-caption"><strong>Fig. 5.1(a):</strong> Front-panel architecture of the Scientific SM6026 Precision LCR Meter.</span>
+                        </div>
+                        <div class="grid-2">
+                            <div class="figure-frame" style="padding: 0.6rem;">
+                                <img src="assets/report/grape_lcr_screen_26nov.jpg" alt="SM6026 Grape Sweep Readout" style="height: 155px; object-fit: cover;">
+                                <span class="figure-caption"><strong>Grape Live Sweep (26 Nov):</strong> 10-point <span class="mono">MODE: SEQ</span> LCD readout.</span>
+                            </div>
+                            <div class="figure-frame" style="padding: 0.6rem;">
+                                <img src="assets/report/tomato_kelvin_fixture.jpg" alt="SMA26011AS Kelvin Fixture" style="height: 155px; object-fit: cover;">
+                                <span class="figure-caption"><strong>Fig. 5.1(c):</strong> <span class="mono">SMA26011AS</span> Kelvin clips & surface electrode leads.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 08: EXPERIMENTAL SETUP — TOMATO & GRAPE SPECIMENS
+             ================================================================= -->
+        <section class="main-screen" data-title="Tomato & Grape Lab Setup">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT II • NON-DESTRUCTIVE ELECTRODE MOUNTING <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Two Complementary <span class="accent-text">Laboratory Trials</span></h2>
+                        <p class="slide-lead">Equatorial adhesive surface electrodes applied without puncturing the fruit epicarp across 160 total measurements.</p>
+                    </div>
+                    <span class="chapter-pill">Chapter 5.3 – 5.6</span>
+                </div>
+
+                <div class="grid-2" style="flex: 1;">
+                    <!-- Study A: Tomato -->
+                    <div class="card">
+                        <span class="card-tag orange">Study A • Tomato (5 Consecutive Days • 100 Readings)</span>
+                        <h3 class="card-title">Tomato 1 (Big) & Tomato 2 (Hard)</h3>
+                        <p class="card-text">Two intact tomatoes fitted with opposite equatorial ECG adhesive electrodes (red/yellow leads) under open-room ambient storage from <strong>Day 1 to Day 5</strong>.</p>
+                        <div class="photo-collage-3">
+                            <div class="photo-tile">
+                                <img src="assets/report/tomato_samples_1_and_2.jpg" alt="Tomato 1 and Tomato 2">
+                                <span><strong>Fig. 5.2(a):</strong> Big (left) & Hard (right)</span>
+                            </div>
+                            <div class="photo-tile">
+                                <img src="assets/report/tomato_electrodes_attached.jpg" alt="Tomato Electrodes Attached">
+                                <span><strong>Fig. 5.2(b):</strong> Equatorial ECG leads</span>
+                            </div>
+                            <div class="photo-tile">
+                                <img src="assets/report/tomato_lcr_screen.jpg" alt="Tomato LCR Screen">
+                                <span><strong>Fig. 5.1(b):</strong> SM6026 sweep display</span>
+                            </div>
+                        </div>
+                        <img src="assets/report/tomato_setup_schematic.jpg" alt="Experimental Schematic" style="width: 100%; max-height: 95px; object-fit: contain; border-radius: 8px; border: 1px solid var(--card-border); background: #fff; margin-top: auto;">
+                    </div>
+
+                    <!-- Study B: Grape -->
+                    <div class="card">
+                        <span class="card-tag green">Study B • Green Table Grape (6 Dates / 11 Days • 60 Readings)</span>
+                        <h3 class="card-title">Intact Vitis vinifera Berry</h3>
+                        <p class="card-text">Unwashed green grape berry (natural bloom intact) stabilized gently with white medical tape across opposite faces; swept on <strong>19, 20, 23, 25, 26 & 30 Nov</strong> (Days 0, 1, 4, 6, 7, 11).</p>
+                        <div class="photo-collage-3">
+                            <div class="photo-tile">
+                                <img src="assets/report/grape_electrodes_closeup.jpg" alt="Grape Between Electrodes">
+                                <span><strong>Fig. 5.2(a):</strong> Intact berry contact</span>
+                            </div>
+                            <div class="photo-tile">
+                                <img src="assets/report/grape_tape_stabilized.jpg" alt="Tape Stabilized Grape">
+                                <span><strong>Fig. 5.2(b):</strong> Medical-tape stabilization</span>
+                            </div>
+                            <div class="photo-tile">
+                                <img src="assets/report/grape_kelvin_clips.jpg" alt="Kelvin Jaws Connection">
+                                <span><strong>Fig. 5.2(c):</strong> 4-terminal Kelvin jaws</span>
+                            </div>
+                        </div>
+                        <div class="eq-box" style="margin-top: auto; font-size: 0.8rem; padding: 0.65rem 0.95rem;">
+                            <strong>Why Both Fruits Matter:</strong> Tests non-invasive impedance tracking across both large multi-locular climacteric fruit (Tomato) and small thin-cuticle non-climacteric berries (Grape).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 09: MATHEMATICAL FORMULATION OF COMPLEX IMPEDANCE
+             ================================================================= -->
+        <section class="main-screen" data-title="Mathematical Formulation">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT II • ANALYTICAL FORMULATION <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Recovering Complex <span class="accent-text">Impedance Z(ω)</span></h2>
+                        <p class="slide-lead">Exact analytical conversion from recorded parallel readings (f, Cp, Rp) to magnitude, phase, real/reactive components, and loss tangent.</p>
+                    </div>
+                    <span class="chapter-pill">Chapter 6 • Eqs. 6.1–6.7</span>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <span class="card-tag orange">1 • Admittance of Parallel Rp–Cp Model</span>
+                        <p class="card-text">Under sinusoidal excitation <span class="mono">V(t) = V₀ sin(2πft)</span>, steady-state current <span class="mono">I(t) = I₀ sin(2πft + θ)</span> yields complex admittance <span class="mono">Y = 1/Z</span>:</p>
+                        <div class="eq-box">
+                            Y = G + jB = (1 / Rp) + j(2π f Cp)<br>
+                            Rp = |Z| / cos θ &nbsp;&nbsp;|&nbsp;&nbsp; Cp = −sin θ / (2π f |Z|)
+                        </div>
+                        <p class="card-text">Here <span class="mono">G = 1/Rp</span> is ionic conductance and <span class="mono">B = 2πfCp</span> is dielectric membrane susceptance.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-tag orange">2 • Derived Polar & Rectangular Quantities</span>
+                        <p class="card-text">Rationalising <span class="mono">Z = 1/Y = Z′ + jZ″</span> recovers four exact electrical descriptors at every point:</p>
+                        <div class="eq-box">
+                            |Z| = Rp / √[ 1 + (2π f Cp Rp)² ]<br>
+                            θ = −arctan(2π f Cp Rp) &nbsp;&nbsp;|&nbsp;&nbsp; D = 1 / (2π f Cp Rp)<br>
+                            Z′ = Rp / [1 + (ωCpRp)²] &nbsp;|&nbsp; Z″ = −(ωCpRp²) / [1 + (ωCpRp)²]
+                        </div>
+                        <p class="card-text">Negative phase <span class="mono">θ &lt; 0°</span> confirms capacitive current lead across intact membranes.</p>
+                    </div>
+                </div>
+
+                <div class="kpi-row">
+                    <div class="kpi-box">
+                        <div class="kpi-label">SI Unit Conversion</div>
+                        <div class="kpi-val" style="font-size: 1.35rem;">pF × 10⁻¹² • nF × 10⁻⁹</div>
+                        <div class="kpi-sub">kΩ × 10³ & MΩ × 10⁶ converted prior to calculation; raw inputs never rounded</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-label">Total Verified Data Points</div>
+                        <div class="kpi-val">160 <span class="accent">Sweeps</span></div>
+                        <div class="kpi-sub">100 Tomato points + 60 Grape points reproduced verbatim (CMP: P)</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-label">Missing Dates / Bands</div>
+                        <div class="kpi-val" style="font-size: 1.35rem;">Zero Interpolation</div>
+                        <div class="kpi-sub">Unrecorded dates & the 5–100 kHz span are never artificially interpolated</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 10: TOMATO STUDY — 5-DAY Cp & Rp OBSERVATIONS
+             ================================================================= -->
+        <section class="main-screen" data-title="Tomato Findings: Cp & Rp">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT III • TOMATO FINDINGS (PART 1) <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Tomato 5-Day Shift: <span class="accent-text">Cp Collapses, Rp Surges</span></h2>
+                        <p class="slide-lead">Both Big Tomato (Sample 1) and Hard Tomato (Sample 2) show continuous capacitance loss and resistance growth across Days 1–5.</p>
+                    </div>
+                    <span class="chapter-pill">Tomato Ch. 7.1–7.2 & 8.1–8.3</span>
+                </div>
+
+                <div class="split-chart-layout">
+                    <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                        <div class="card warm">
+                            <span class="card-tag orange">Tomato 1 (Big Tomato) • Day 1 → Day 5</span>
+                            <ul class="clean-list">
+                                <li><strong>Cp @ 1 kHz:</strong> <span class="mono">1313.80 pF → 141.51 pF</span> (<strong>−89.2%</strong>; sharpest drop Day 1→2 to <span class="mono">300.32 pF</span>).</li>
+                                <li><strong>Cp @ 100 kHz:</strong> <span class="mono">358.37 pF → 10.98 pF</span> (<strong>−96.9%</strong>).</li>
+                                <li><strong>Rp @ 1 kHz:</strong> <span class="mono">30.54 kΩ → 289.29 kΩ</span> (<strong>+847% / ~9.5×</strong>).</li>
+                                <li><strong>Rp @ 100 kHz:</strong> <span class="mono">7.58 kΩ → 151.23 kΩ</span> (<strong>+1896% / ~20×</strong>).</li>
+                            </ul>
+                        </div>
+
+                        <div class="card">
+                            <span class="card-tag">Tomato 2 (Hard Tomato) • Day 1 → Day 5</span>
+                            <ul class="clean-list">
+                                <li><strong>Cp @ 1 kHz:</strong> <span class="mono">241.60 pF → 92.81 pF</span> (<strong>−61.6%</strong>).</li>
+                                <li><strong>Cp @ 100 kHz:</strong> <span class="mono">120.10 pF → 44.25 pF</span> (<strong>−63.2%</strong>).</li>
+                                <li><strong>Rp @ 1 kHz:</strong> <span class="mono">201.63 kΩ → 911.17 kΩ</span> (<strong>+352% / ~4.5×</strong>; biggest jump Day 4→5).</li>
+                                <li><strong>Comparative Firmness Note:</strong> Hard Tomato exhibits consistently higher <span class="mono">Rp</span> and lower <span class="mono">Cp</span> at 1 kHz on every day.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="viz-slot" id="slot-tomato-cprp">
+                        <div class="viz-slot-head">
+                            <span class="viz-slot-title">Report Fig. 8.1 & 8.2 • Day-Wise Cp & Rp (1 kHz vs 100 kHz)</span>
+                            <span class="viz-badge">Phase 2: Interactive Dual-Tomato Chart</span>
+                        </div>
+                        <div class="viz-dual-imgs">
+                            <img src="assets/report/report_fig_tomato1_cp_rp.jpg" alt="Tomato 1 Cp and Rp">
+                            <img src="assets/report/report_fig_tomato2_cp_rp.jpg" alt="Tomato 2 Cp and Rp">
+                        </div>
+                        <div class="viz-slot-note">
+                            <strong>Next Pass Upgrade:</strong> Animated SVG comparison with Big vs. Hard sample toggle, log/linear scale switch, and hover readouts from Tables 7.1–7.2.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 11: TOMATO STUDY — DERIVED IMPEDANCE |Z| & PHASE θ
+             ================================================================= -->
+        <section class="main-screen" data-title="Tomato Findings: |Z| & Phase">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT III • TOMATO FINDINGS (PART 2) <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Impedance Magnitude <span class="accent-text">|Z| Climbs Every Day</span></h2>
+                        <p class="slide-lead">Because both conductance (1/Rp) and susceptance (ωCp) fall during storage, |Z| at 1 kHz rises strictly monotonically in both tomatoes.</p>
+                    </div>
+                    <span class="chapter-pill">Tomato Ch. 7.3–7.4 & 8.4</span>
+                </div>
+
+                <div class="split-chart-layout">
+                    <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                        <div class="kpi-row" style="grid-template-columns: 1fr 1fr;">
+                            <div class="kpi-box">
+                                <div class="kpi-label">Tomato 1 |Z| @ 1 kHz</div>
+                                <div class="kpi-val">9.46<span class="accent">×</span></div>
+                                <div class="kpi-sub">29.61 → 110.8 → 120.3 → 204.2 → 280.2 kΩ</div>
+                            </div>
+                            <div class="kpi-box">
+                                <div class="kpi-label">Tomato 2 |Z| @ 1 kHz</div>
+                                <div class="kpi-val">4.17<span class="accent">×</span></div>
+                                <div class="kpi-sub">192.8 → 410.7 → 422.4 → 434.8 → 804.6 kΩ</div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <span class="card-tag orange">Key Electrical Patterns (Tables 8.3 & 8.4)</span>
+                            <ul class="clean-list">
+                                <li><strong>100 kHz |Z| Growth:</strong> Rises <span class="mono">3.83 → 104.7 kΩ</span> (<strong>27.3×</strong>) in Tomato 1 and <span class="mono">12.79 → 35.15 kΩ</span> (<strong>2.75×</strong>) in Tomato 2.</li>
+                                <li><strong>Resistive @ 1 kHz vs. Capacitive @ 100 kHz:</strong> Phase <span class="mono">θ</span> at 1 kHz is small (<span class="mono">−9.5° to −28.0°</span>), whereas 100 kHz is strongly capacitive (<span class="mono">−46.2° to −81.9°</span>).</li>
+                                <li><strong>Day-5 Phase Collapse (Tomato 1):</strong> At 100 kHz, <span class="mono">θ</span> shifts from <span class="mono">−81.94°</span> (Day 3) to <span class="mono">−46.21°</span> (Day 5) as membrane capacitance collapses to <span class="mono">10.98 pF</span>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="viz-slot" id="slot-tomato-z">
+                        <div class="viz-slot-head">
+                            <span class="viz-slot-title">Report Fig. 8.4 & 8.7 • |Z| Comparison & Phase Evolution</span>
+                            <span class="viz-badge">Phase 2: Interactive |Z| & θ Plot</span>
+                        </div>
+                        <div class="viz-dual-imgs">
+                            <img src="assets/report/report_fig_tomato_z_compare.jpg" alt="Tomato |Z| Trend Comparison">
+                            <img src="assets/report/report_fig_tomato1_z_phase.jpg" alt="Tomato 1 |Z| and Phase">
+                        </div>
+                        <div class="viz-slot-note">
+                            <strong>Next Pass Upgrade:</strong> Unified interactive Bode-over-days chart highlighting why <span class="mono">|Z| @ 1 kHz</span> is the cleanest single storage-time indicator.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 12: GRAPE STUDY — SETTLING TRANSIENT & 11-DAY DECAY
+             ================================================================= -->
+        <section class="main-screen" data-title="Grape Findings: 11-Day Decay">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT III • GRAPE FINDINGS (19 NOV – 30 NOV) <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Two-Regime Grape Curve: <span class="accent-text">Settling → Monotonic Decay</span></h2>
+                        <p class="slide-lead">After a 24-hour electrode–cuticle equilibration (19→20 Nov), all 10 frequencies track dehydration strictly monotonically through Day 11.</p>
+                    </div>
+                    <span class="chapter-pill">Grape Ch. 7.1 & 8.1–8.3</span>
+                </div>
+
+                <div class="split-chart-layout">
+                    <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                        <div class="card">
+                            <span class="card-tag">Regime 1 • 24-Hr Cuticle Settling (19 Nov → 20 Nov)</span>
+                            <p class="card-text">
+                                At 1 kHz, <span class="mono">Cp</span> rose <strong>+50.4%</strong> (<span class="mono">1562.06 → 2349.52 pF</span>) while <span class="mono">Rp</span> fell <strong>−53.0%</strong> (<span class="mono">38.58 → 18.13 kΩ</span>). Hydrogel adhesive electrodes equilibrated against the waxy grape bloom under medical tape, improving effective contact area.
+                            </p>
+                        </div>
+
+                        <div class="card warm">
+                            <span class="card-tag orange">Regime 2 • Post-Settling Deterioration (20 Nov → 30 Nov)</span>
+                            <ul class="clean-list">
+                                <li><strong>Cp @ 1 kHz:</strong> <span class="mono">2349.52 → 1326.60 → 1007.02 → 857.75 → 606.15 pF</span> (<strong>−74.20%</strong> post-settling; <strong>−61.20%</strong> full span).</li>
+                                <li><strong>Rp @ 1 kHz:</strong> <span class="mono">18.13 → 44.80 → 75.88 → 90.09 → 146.25 kΩ</span> (<strong>+706.68% / 8.07×</strong> post-settling).</li>
+                                <li><strong>|Z| @ 1 kHz:</strong> Climbs <strong>7.30×</strong> (<span class="mono">17.51 → 127.76 kΩ</span>) post-settling; <span class="mono">θ</span> shifts <span class="mono">−14.98° → −29.12°</span>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="viz-slot" id="slot-grape-timeline">
+                        <div class="viz-slot-head">
+                            <span class="viz-slot-title">Report Fig. 8.1 • Grape 6-Date Cp & Rp Progression</span>
+                            <span class="viz-badge">Phase 2: Annotated 2-Regime Scrubber</span>
+                        </div>
+                        <img src="assets/report/report_fig_grape_cp_rp.jpg" alt="Grape Day-wise Cp and Rp" class="viz-preview-img">
+                        <div class="viz-slot-note">
+                            <strong>Next Pass Upgrade:</strong> Interactive calendar timeline (19, 20, 23, 25, 26, 30 Nov) shading the Day 0→1 settling zone vs. the strictly monotonic Day 1→11 decay zone.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 13: MULTI-FREQUENCY DISPERSION PATTERNS (1–100 kHz)
+             ================================================================= -->
+        <section class="main-screen" data-title="Frequency Dispersion (1–100 kHz)">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT III • SPECTRAL DISPERSION <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Capacitive Membrane Bypass Across <span class="accent-text">Frequency</span></h2>
+                        <p class="slide-lead">Within each observation day, Cp, Rp, and |Z| fall systematically as excitation rises from 1.0 kHz toward 100.0 kHz.</p>
+                    </div>
+                    <span class="chapter-pill">Tomato Sec. 8.5.1 • Grape Sec. 8.3</span>
+                </div>
+
+                <div class="split-chart-layout">
+                    <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                        <div class="card warm">
+                            <span class="card-tag orange">Strict Monotonic Dispersion in Grape</span>
+                            <p class="card-text">
+                                On <strong>all 6 observation dates without exception</strong>, both <span class="mono">Cp</span> and <span class="mono">Rp</span> decrease smoothly from 1.0 kHz → 5.0 kHz → 100.0 kHz (e.g., 30 Nov: <span class="mono">Cp 606.2 → 416.6 → 243.5 pF</span>; <span class="mono">Rp 146.2 → 102.0 → 19.46 kΩ</span>), confirming stable 4-terminal Kelvin contact.
+                            </p>
+                        </div>
+
+                        <div class="card">
+                            <span class="card-tag">Low-vs-High Frequency Contrast</span>
+                            <ul class="clean-list">
+                                <li><strong>Grape Cp(1k)/Cp(100k) Ratio:</strong> Narrows post-settling from <strong>4.02×</strong> (20 Nov) → <strong>2.85×</strong> (23 Nov) → <strong>2.69×</strong> (26 Nov) → <strong>2.49×</strong> (30 Nov).</li>
+                                <li><strong>Tomato |Z| Drop Across Sweep:</strong> On Day 1, Tomato 1 <span class="mono">|Z|</span> falls from <span class="mono">29.61 kΩ</span> (1 kHz) → <span class="mono">21.11 kΩ</span> (5 kHz) → <span class="mono">3.831 kΩ</span> (100 kHz).</li>
+                                <li><strong>Important Measurement Boundary:</strong> No readings exist between <span class="mono">5.0 kHz</span> and <span class="mono">100.0 kHz</span>; lines connecting them indicate pairing only.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="viz-slot" id="slot-dispersion">
+                        <div class="viz-slot-head">
+                            <span class="viz-slot-title">Grape 1–5 kHz Dispersion & Tomato Log-Frequency |Z|</span>
+                            <span class="viz-badge">Phase 2: Interactive Spectral Explorer</span>
+                        </div>
+                        <div class="viz-dual-imgs">
+                            <img src="assets/report/report_fig_grape_dispersion_cp_rp.jpg" alt="Grape 1-5 kHz Dispersion">
+                            <img src="assets/report/report_fig_tomato_z_vs_freq.jpg" alt="Tomato |Z| vs Frequency">
+                        </div>
+                        <div class="viz-slot-note">
+                            <strong>Next Pass Upgrade:</strong> Interactive multi-day spectral curves where clicking any storage day highlights how the 1–5 kHz slope flattens as tissue ages.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 14: COMPLEX IMPEDANCE PLANE (Z' vs Z'') & PHASE DYNAMICS
+             ================================================================= -->
+        <section class="main-screen" data-title="Complex Plane (Z' vs Z'') & Phase">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT III • RECTANGULAR IMPEDANCE LOCUS <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Real (<span class="accent-text">Z′</span>) & Reactive (<span class="accent-text">Z″</span>) Expansion</h2>
+                        <p class="slide-lead">Decomposing Z = Z′ + jZ″ reveals how ohmic dehydration and epicarp capacitive barrier grow together.</p>
+                    </div>
+                    <span class="chapter-pill">Tomato Tables 7.3–7.4 • Grape Tables 7.7–7.12</span>
+                </div>
+
+                <div class="split-chart-layout">
+                    <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                        <div class="card">
+                            <span class="card-tag orange">Grape Rectangular Growth @ 1.000 kHz (20 Nov → 30 Nov)</span>
+                            <ul class="clean-list">
+                                <li><strong>Resistive Part Z′:</strong> Expands <strong>6.60×</strong> from <span class="mono">16.918 kΩ</span> to <span class="mono">111.618 kΩ</span> as moisture transpiration restricts free ionic mobility.</li>
+                                <li><strong>Reactive Magnitude |Z″|:</strong> Expands <strong>13.73×</strong> from <span class="mono">4.528 kΩ</span> to <span class="mono">62.169 kΩ</span> as the outer epicarp dries into a high-reactance barrier.</li>
+                                <li><strong>Why Grape Phase Becomes More Negative:</strong> <span class="mono">θ</span> shifts <span class="mono">−14.98° → −29.12°</span> (1 kHz) and <span class="mono">−59.15° → −71.43°</span> (100 kHz) because <span class="mono">Rp</span> rises faster than <span class="mono">1/Cp</span>, increasing <span class="mono">2πfCpRp</span>.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card warm">
+                            <span class="card-tag">Tomato Rectangular Growth @ 1.000 kHz (Day 1 → Day 5)</span>
+                            <p class="card-text">
+                                <strong>Tomato 1:</strong> <span class="mono">Z′: 28.71 → 271.3 kΩ</span>; <span class="mono">|Z″|: 7.24 → 69.79 kΩ</span>.<br>
+                                <strong>Tomato 2:</strong> <span class="mono">Z′: 184.4 → 710.5 kΩ</span>; <span class="mono">|Z″|: 56.43 → 377.6 kΩ</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="viz-slot" id="slot-nyquist">
+                        <div class="viz-slot-head">
+                            <span class="viz-slot-title">Complex Impedance Plane (Z′ vs −Z″) & Phase Shift</span>
+                            <span class="viz-badge">Phase 2: Custom Nyquist Locus Plot</span>
+                        </div>
+                        <img src="assets/report/report_fig_grape_z_phase.jpg" alt="Grape |Z| and Phase" class="viz-preview-img">
+                        <div class="viz-slot-note">
+                            <strong>Next Pass Wow-Factor:</strong> Interactive <strong>Cole/Nyquist Complex-Plane Plot (<span class="mono">Z′</span> vs <span class="mono">−Z″</span>)</strong> plotting each storage day’s 10-frequency locus expanding outward!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 15: CROSS-PRODUCE SYNTHESIS (TOMATO 1 vs TOMATO 2 vs GRAPE)
+             ================================================================= -->
+        <section class="main-screen" data-title="Cross-Produce Synthesis">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT III • COMPARATIVE SYNTHESIS <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Universal Signature Across <span class="accent-text">All Three Specimens</span></h2>
+                        <p class="slide-lead">Despite differing fruit geometry, skin structure, and firmness, every specimen obeyed the same directional impedance law.</p>
+                    </div>
+                    <span class="chapter-pill">Combined Ch. 8 Synthesis</span>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Specimen & Window</th>
+                            <th>Cp @ 1 kHz</th>
+                            <th>Rp @ 1 kHz</th>
+                            <th>|Z| @ 1 kHz</th>
+                            <th>|Z| @ 100 kHz</th>
+                            <th>θ @ 1 kHz → 100 kHz</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tomato 1 (Big)</strong><br><span class="mono">Day 1 → Day 5</span></td>
+                            <td class="mono">1313.8 → 141.5 pF<br><strong>(−89.2%)</strong></td>
+                            <td class="mono">30.54 → 289.3 kΩ<br><strong>(~9.5× ↑)</strong></td>
+                            <td class="mono">29.61 → 280.2 kΩ<br><strong>(9.46× ↑)</strong></td>
+                            <td class="mono">3.83 → 104.7 kΩ<br><strong>(27.3× ↑)</strong></td>
+                            <td class="mono">−14.2° (D1) / −14.4° (D5)<br>100k: −59.6° → −46.2°</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tomato 2 (Hard)</strong><br><span class="mono">Day 1 → Day 5</span></td>
+                            <td class="mono">241.6 → 92.8 pF<br><strong>(−61.6%)</strong></td>
+                            <td class="mono">201.6 → 911.2 kΩ<br><strong>(~4.5× ↑)</strong></td>
+                            <td class="mono">192.8 → 804.6 kΩ<br><strong>(4.17× ↑)</strong></td>
+                            <td class="mono">12.79 → 35.15 kΩ<br><strong>(2.75× ↑)</strong></td>
+                            <td class="mono">−17.0° → −28.0°<br>100k: −74.8° → −77.7°</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Green Grape (Post-Settling)</strong><br><span class="mono">20 Nov → 30 Nov</span></td>
+                            <td class="mono">2349.5 → 606.2 pF<br><strong>(−74.2%)</strong></td>
+                            <td class="mono">18.13 → 146.2 kΩ<br><strong>(8.07× ↑)</strong></td>
+                            <td class="mono">17.51 → 127.8 kΩ<br><strong>(7.30× ↑)</strong></td>
+                            <td class="mono">2.34 → 6.20 kΩ<br><strong>(2.65× ↑)</strong></td>
+                            <td class="mono">−15.0° → −29.1°<br>100k: −59.2° → −71.4°</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="grid-3">
+                    <div class="card warm">
+                        <span class="card-tag orange">Universal Trend #1</span>
+                        <h3 class="card-title">|Z| @ 1 kHz Is King</h3>
+                        <p class="card-text">Increased on <strong>every post-settling day in all 3 samples</strong> (4.17× to 9.46×), making it the most reliable single candidate indicator.</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-tag">Universal Trend #2</span>
+                        <h3 class="card-title">Baseline Reflects Structure</h3>
+                        <p class="card-text">Hard Tomato showed the highest baseline resistance (<span class="mono">201.6 kΩ</span>), while thin-cuticle water-rich Grape showed the highest capacitance (<span class="mono">2.35 nF</span>).</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-tag">Universal Trend #3</span>
+                        <h3 class="card-title">Phase Depends on Fruit</h3>
+                        <p class="card-text">Phase shift direction varied across samples, confirming magnitude <span class="mono">|Z|</span> + <span class="mono">Cp/Rp</span> pair is more robust than phase alone.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 16: BIOPHYSICAL INFERENCES & CONTACT INTERFACE INSIGHTS
+             ================================================================= -->
+        <section class="main-screen" data-title="Biophysical & Contact Inferences">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT III • SCIENTIFIC INTERPRETATION <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Why <span class="accent-text">Rp Rose</span> & What Contact Anomalies Proved</h2>
+                        <p class="slide-lead">Reconciling classical cellular rupture theory with intact open-room storage behaviour and electrode coupling.</p>
+                    </div>
+                    <span class="chapter-pill">Tomato Sec. 8.5.4–8.6 • Grape Sec. 8.3–8.4</span>
+                </div>
+
+                <div class="grid-2" style="flex: 1;">
+                    <div class="card warm accent-outline">
+                        <span class="card-tag orange">Inference 1 • Theory vs. Open-Room Reality</span>
+                        <h3 class="card-title">Transpirational Dehydration Outweighs Wet Liquefaction</h3>
+                        <ul class="clean-list">
+                            <li><strong>Expected in Wet Rot (Ch. 2.3):</strong> Enzymatic cell-wall lysis spills intracellular ions into ECF, <em>lowering</em> <span class="mono">R_ecf</span>.</li>
+                            <li><strong>Observed in All 3 Intact Samples:</strong> <span class="mono">Rp</span> rose sharply (<strong>4.5× to 9.5×</strong>) while <span class="mono">Cp</span> fell (<strong>61.6% to 89.2%</strong>).</li>
+                            <li><strong>Physical Explanation:</strong> During 5–11 days of open-room storage without skin puncture or microbial liquefaction, <strong>continuous water evaporation + epidermal/cuticular drying + rising electrode–skin interface resistance</strong> constrict ionic conduction paths and dominate the electrical response.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-tag">Inference 2 • Engineering Lesson from Day-1 Anomalies</span>
+                        <h3 class="card-title">Surface Contact Equilibration Must Be Standardized</h3>
+                        <ul class="clean-list">
+                            <li><strong>Tomato 2, Day 1 Irregularity (Table 7.2a):</strong> Non-monotonic readings between 1.5–4.5 kHz (spike of <span class="mono">Rp = 1.336 MΩ</span>, <span class="mono">Cp = 68.63 pF</span> at 2.0 kHz), reported verbatim without alteration.</li>
+                            <li><strong>Grape Day 0→1 Settling (19→20 Nov):</strong> Initial 24-hr drop in <span class="mono">Rp</span> (<span class="mono">38.58 → 18.13 kΩ</span>) as hydrogel wetted the waxy cuticle under tape.</li>
+                            <li><strong>Direct Hardware Takeaway:</strong> Manual tape/adhesive mounting introduces Day-1 interfacial transients—proving our 8th-sem portable device needs a <strong>constant-pressure spring-loaded electrode jig</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bottom-strip">
+                    <span class="strip-pill">Scientific Rigor</span>
+                    <span>Reporting all 160 points verbatim—including Day-1 contact transients—allowed us to isolate instrumentation mechanics from biological decay.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 17: CONCEPT UI MOCKUP — OPERATOR DIAGNOSTIC INTERFACE
+             ================================================================= -->
+        <section class="main-screen" data-title="Operator App Mockup">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT IV • INTERFACE MOCKUP PREVIEW <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Translating <span class="accent-text">kΩ & pF</span> Into an Operator Console</h2>
+                        <p class="slide-lead">UI concept mock demonstrating how warehouse & QA operators will interact with multi-frequency sweeps in the final system.</p>
+                    </div>
+                    <span class="chapter-pill">UI Mockup • Non-Functional Preview</span>
+                </div>
+
+                <div class="mock-browser-frame">
+                    <div class="mock-browser-bar">
+                        <div class="mock-dots"><i></i><i></i><i></i></div>
+                        <span class="mock-url">CONCEPT UI MOCKUP • TERRASENSE DIAGNOSTIC WORKFLOW (STAGE 2 TARGET)</span>
+                        <a href="app.html" target="_blank" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-accent); text-decoration: none; font-weight: 600;">Open Interactive Mock ↗</a>
+                    </div>
+
+                    <div class="mock-screens-grid">
+                        <div class="mock-stage-card">
+                            <span class="card-tag orange">Screen 01 • Produce Intake</span>
+                            <h3 class="card-title" style="font-size: 1.18rem;">Select Produce Profile</h3>
+                            <p class="card-text" style="font-size: 0.86rem;">Operator selects commodity profile (Tomato, Grape, Apple, Banana) and initiates a 10-band non-destructive surface sweep.</p>
+                        </div>
+
+                        <div class="mock-stage-card">
+                            <span class="card-tag orange">Screen 02 • Automated Sweep</span>
+                            <h3 class="card-title" style="font-size: 1.18rem;">1.0 kHz – 100 kHz Acquisition</h3>
+                            <p class="card-text" style="font-size: 0.86rem;">Streams live <span class="mono">Cp, Rp, |Z|, θ</span> across the 10 frequencies—visualizing low-vs-high frequency membrane dispersion in real time.</p>
+                        </div>
+
+                        <div class="mock-stage-card">
+                            <span class="card-tag orange">Screen 03 • Actionable Verdict</span>
+                            <h3 class="card-title" style="font-size: 1.18rem;">Plain-Language Quality Card</h3>
+                            <p class="card-text" style="font-size: 0.86rem;">Converts raw nanoFarads and kiloOhms into cellular state & storage-stage guidance (to be powered by 8th-sem ML models).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bottom-strip">
+                    <span class="strip-pill">Scope Boundary</span>
+                    <span><strong>Shown strictly as an interface mockup for 7th Semester.</strong> Live hardware streaming, multi-fruit baselines, and trained k-NN/ML inference are scheduled for 8th Semester.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 18: HONEST STUDY LIMITATIONS
+             ================================================================= -->
+        <section class="main-screen" data-title="Study Limitations">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT IV • CRITICAL SELF-EVALUATION <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Boundaries of the <span class="accent-text">7th-Semester Study</span></h2>
+                        <p class="slide-lead">Explicit limitations documented in Section 8.7 (Tomato) and Section 8.5 (Grape) that define our next-semester engineering requirements.</p>
+                    </div>
+                    <span class="chapter-pill">Tomato Sec. 8.7 • Grape Sec. 8.5</span>
+                </div>
+
+                <div class="grid-2" style="flex: 1;">
+                    <div class="card">
+                        <span class="card-tag orange">01 • Indicative Sample Size</span>
+                        <h3 class="card-title">2 Tomatoes + 1 Green Grape Berry</h3>
+                        <p class="card-text">Results establish clear directional feasibility (<span class="mono">Cp ↓, Rp ↑, |Z| ↑</span>), but inter-berry statistical variance and cultivar-to-cultivar repeatability have not yet been quantified.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-tag orange">02 • No Independent Ground-Truth Assays Yet</span>
+                        <h3 class="card-title">Candidate Indicator, Not Calibrated Grade</h3>
+                        <p class="card-text">Gravimetric mass/moisture loss, Brix refractometry, and puncture firmness were not measured alongside LCR sweeps—so <span class="mono">|Z|</span> tracks storage progression rather than a validated freshness score.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-tag orange">03 • Unlogged Ambient Environment</span>
+                        <h3 class="card-title">Open-Room Temperature & Humidity</h3>
+                        <p class="card-text">Samples were stored in ambient room air without continuous temperature/RH logging, and Grape measurements occurred at uneven intervals (Days 0, 1, 4, 6, 7, 11).</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-tag orange">04 • Skin Coupling & 5–100 kHz Gap</span>
+                        <h3 class="card-title">Surface Interface & Analytical |Z|, θ</h3>
+                        <p class="card-text">Non-puncturing electrodes include skin/contact impedance; no intermediate points were swept between 5 kHz and 100 kHz; <span class="mono">|Z|</span> & <span class="mono">θ</span> were analytically derived from <span class="mono">(f, Cp, Rp)</span>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 19: 8TH SEMESTER ROADMAP — FULL SYSTEM EXECUTION
+             ================================================================= -->
+        <section class="main-screen" data-title="8th Semester Roadmap">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">ACT IV • FUTURE WORK (8TH SEMESTER) <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Next Semester: Scaling to <span class="accent-text">Hardware & ML</span></h2>
+                        <p class="slide-lead">Every limitation identified in Stage 1 maps 1-to-1 onto our 8th-semester engineering deliverables.</p>
+                    </div>
+                    <span class="chapter-pill">Chapter 10 • Sec. 10.1–10.6</span>
+                </div>
+
+                <div class="grid-4" style="flex: 1;">
+                    <div class="card">
+                        <span class="card-tag orange">10.1 – 10.2 • Data & Assays</span>
+                        <h3 class="card-title">Multi-Produce + Ground Truth</h3>
+                        <p class="card-text">30–50 sample cohorts across tomatoes, grape cultivars, apples, bananas & vegetables, co-logged with <strong>mass loss, moisture %, Brix, and firmness</strong>.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-tag orange">10.3 & 10.6 • Spectrum & Env</span>
+                        <h3 class="card-title">Climate & Cole Extraction</h3>
+                        <p class="card-text">Continuous temp/humidity logging across seasons + denser 5–100 kHz sweeps to extract full Cole parameters (<span class="mono">R₀, R_∞, C_CPE, α</span>).</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-tag orange">10.4 • Custom Hardware</span>
+                        <h3 class="card-title">Portable Sensor + Spring Jig</h3>
+                        <p class="card-text">Compact <span class="mono">AD5933 / AD5940</span> impedance front-end (or FOCO circuit) with a <strong>constant-pressure spring-loaded probe</strong> to eliminate Day-1 settling.</p>
+                    </div>
+
+                    <div class="card warm accent-outline">
+                        <span class="card-tag orange">10.5 • AI/ML & Live App</span>
+                        <h3 class="card-title">k-NN / Supervised Prediction</h3>
+                        <p class="card-text">Train supervised <strong>k-NN / classification & shelf-life regression</strong> models on the labelled multi-produce dataset to power the live diagnostic app.</p>
+                    </div>
+                </div>
+
+                <div class="bottom-strip">
+                    <span class="strip-pill">End Goal</span>
+                    <span>From benchtop SM6026 verification (7th Sem) → <strong>Portable, Season-Compensated, ML-Driven Produce Grading Instrument (8th Sem)</strong>.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 20: CONCLUSION & Q&A
+             ================================================================= -->
+        <section class="main-screen" data-title="Conclusion & Thank You">
+            <div class="content-wrapper">
+                <div class="slide-top-bar">
+                    <div class="slide-title-group">
+                        <div class="slide-eyebrow">CONCLUSION & SUMMARY <span class="accent-star">*</span></div>
+                        <h2 class="slide-title-left">Verified Experimental <span class="accent-text">Foundation</span></h2>
+                    </div>
+                    <span class="chapter-pill">Chapter 9 • Table 9.1</span>
+                </div>
+
+                <div class="kpi-row-4">
+                    <div class="kpi-box">
+                        <div class="kpi-label">Verified Readings</div>
+                        <div class="kpi-val">160 <span class="accent">Pts</span></div>
+                        <div class="kpi-sub">100 Tomato + 60 Grape (SM6026)</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-label">1 kHz Capacitance Drop</div>
+                        <div class="kpi-val">−61.6<span class="accent">%</span> to −89.2<span class="accent">%</span></div>
+                        <div class="kpi-sub">Consistent dielectric loss across storage</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-label">1 kHz |Z| Surge</div>
+                        <div class="kpi-val">4.17<span class="accent">×</span> to 9.46<span class="accent">×</span></div>
+                        <div class="kpi-sub">Monotonic rise post-settling in all 3 samples</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-label">Next Milestone</div>
+                        <div class="kpi-val">8th <span class="accent">Sem</span></div>
+                        <div class="kpi-sub">Multi-produce dataset + Portable jig + ML</div>
+                    </div>
+                </div>
+
+                <div class="card warm" style="align-items: center; text-align: center; padding: 2.2rem 2rem; margin: auto 0;">
+                    <span class="card-tag orange">Department of Electrical Engineering • University of Delhi</span>
+                    <h2 style="font-family: var(--font-serif); font-size: 3.4rem; color: var(--text-dark); line-height: 1.1;">
+                        Thank <span class="accent-text">You.</span>
+                    </h2>
+                    <p class="card-text" style="max-width: 680px; font-size: 1.05rem; margin-top: 0.35rem;">
+                        We welcome questions and feedback from the evaluation panel.<br>
+                        <strong>Abhay Varshney • Md. Ishan • Aditya Gaur • Akhil Kumar Singh</strong> &nbsp;|&nbsp; Supervisor: <strong>Dr. Ujjal Sur</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Quick Slide Jumper Drawer -->
+    <div class="slide-drawer" id="slideDrawer"></div>
+
+    <!-- Bottom Navigation Controls -->
+    <div class="nav-controls">
+        <button class="nav-btn" id="navPrev" aria-label="Previous Slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"/>
+            </svg>
+        </button>
+        <button class="slide-counter-btn" id="slideCounterBtn" title="Click to jump to any slide">01 / 20</button>
+        <button class="nav-btn" id="navNext" aria-label="Next Slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+            </svg>
+        </button>
+    </div>
+
+    <script src="presentation.js"></script>
+</body>
+</html>

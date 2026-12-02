@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terrasense — Produce Freshness Inspection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+
+    <!-- Minimalist Header -->
+    <header class="top-bar">
+        <button class="brand-btn" id="btnHome" aria-label="Return to start">
+            <span class="brand-name">Terrasense</span>
+            <span class="brand-dot"></span>
+        </button>
+
+        <div class="header-right">
+            <div class="hardware-pill">
+                <span class="pulse-dot"></span>
+                <span>SM6026 LCR Connected</span>
+            </div>
+            <button class="btn-secondary hidden" id="btnNewScan">← New Scan</button>
+        </div>
+    </header>
+
+    <!-- =================================================================
+         STAGE 1: GUIDED INTAKE (One clear question, zero fluff)
+         ================================================================= -->
+    <main class="stage active" id="stage-intake">
+        <div class="intake-shell">
+            <div class="eyebrow">BIO-IMPEDANCE INSPECTION</div>
+            <h1 class="hero-heading">What are we testing?</h1>
+            <p class="hero-sub">Select a produce profile and a sweep reading from the SM6026 LCR meter to evaluate
+                internal cellular freshness.</p>
+
+            <!-- 1. Fruit Selection -->
+            <div class="intake-section">
+                <div class="section-label">1. Select Produce</div>
+                <div class="fruit-row">
+                    <button class="choice-card selected" data-fruit="grape">
+                        <div class="choice-top">
+                            <span class="choice-title">Grapes</span>
+                            <span class="badge-ready">Calibrated</span>
+                        </div>
+                        <span class="choice-sub">Thompson Seedless • 232 baseline sweeps</span>
+                    </button>
+                    <button class="choice-card disabled" disabled title="Dataset calibration pending">
+                        <div class="choice-top">
+                            <span class="choice-title">Apple</span>
+                            <span class="badge-soon">Soon</span>
+                        </div>
+                        <span class="choice-sub">Baseline pending</span>
+                    </button>
+                    <button class="choice-card disabled" disabled title="Dataset calibration pending">
+                        <div class="choice-top">
+                            <span class="choice-title">Banana</span>
+                            <span class="badge-soon">Soon</span>
+                        </div>
+                        <span class="choice-sub">Baseline pending</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Sample Reading Selection -->
+            <div class="intake-section">
+                <div class="section-label">2. Acquire LCR Sweep (1 kHz – 100 kHz)</div>
+                <div class="sample-grid">
+                    <button class="sample-card selected" data-pick="day0">
+                        <div class="sample-card-head">
+                            <strong>Nov 20 Reading</strong>
+                            <span class="tag-real">Lab</span>
+                        </div>
+                        <span class="sample-metrics">Cp 2.35 nF · Rp 18.1 kΩ</span>
+                    </button>
+                    <button class="sample-card" data-pick="day3">
+                        <div class="sample-card-head">
+                            <strong>Nov 23 Reading</strong>
+                            <span class="tag-real">Lab</span>
+                        </div>
+                        <span class="sample-metrics">Cp 1.33 nF · Rp 44.8 kΩ</span>
+                    </button>
+                    <button class="sample-card" data-pick="day5">
+                        <div class="sample-card-head">
+                            <strong>Nov 25 Reading</strong>
+                            <span class="tag-real">Lab</span>
+                        </div>
+                        <span class="sample-metrics">Cp 1.01 nF · Rp 75.9 kΩ</span>
+                    </button>
+                    <button class="sample-card" data-pick="day6">
+                        <div class="sample-card-head">
+                            <strong>Nov 26 Reading</strong>
+                            <span class="tag-real">Lab</span>
+                        </div>
+                        <span class="sample-metrics">Cp 0.86 nF · Rp 90.1 kΩ</span>
+                    </button>
+                </div>
+
+                <button class="blind-card" id="btnPickBlind" data-pick="blind">
+                    <div>
+                        <strong>Test an Unlabeled Blind Sample</strong>
+                        <span>Let the k-NN model classify a hidden-age sample from the dataset</span>
+                    </div>
+                    <span class="blind-pill" id="blindSelectedTag">Select</span>
+                </button>
+            </div>
+
+            <div class="intake-footer">
+                <button class="btn-primary" id="btnRunScan">
+                    <span>Run Bio-Impedance Scan</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- =================================================================
+         STAGE 2: LIVE SWEEP (Brief, tactile acquisition moment)
+         ================================================================= -->
+    <main class="stage" id="stage-scan">
+        <div class="scan-shell">
+            <div class="eyebrow">ACQUIRING SPECTRUM</div>
+            <h2 class="scan-title" id="scanHeading">Sweeping 1.0 kHz – 100 kHz</h2>
+            <p class="scan-sub" id="scanSub">Measuring parallel capacitance (Cp) and resistance (Rp) across 10 bands…
+            </p>
+
+            <div class="scan-wave-box">
+                <div class="scan-bars" id="scanBars"></div>
+            </div>
+
+            <div class="scan-readout-row">
+                <span id="scanFreqLive">1.0 kHz</span>
+                <span id="scanValuesLive">Cp: — · Rp: —</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="scanProgress"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- =================================================================
+         STAGE 3: DIAGNOSTIC RESULT (Clear hierarchy + Progressive Disclosure)
+         ================================================================= -->
+    <main class="stage" id="stage-result">
+        <div class="result-shell">
+
+            <!-- LEVEL 1: THE VERDICT (Hero Answer First) -->
+            <section class="verdict-hero" id="verdictHero">
+                <div class="verdict-score-col">
+                    <div class="verdict-score" id="resScore">96</div>
+                    <div class="verdict-score-meta">
+                        <span class="score-denom">/ 100</span>
+                        <span class="score-caption">Freshness</span>
+                    </div>
+                </div>
+
+                <div class="verdict-body-col">
+                    <div class="verdict-header-line">
+                        <span class="verdict-grade" id="resGrade">Fresh</span>
+                        <span class="verdict-age-pill" id="resAgePill">Est. Day 0.0</span>
+                    </div>
+                    <p class="verdict-summary" id="resSummary">
+                        Cell membranes are intact with strong low-frequency capacitance. Ideal for long-haul transit
+                        (~5–7 days shelf life remaining).
+                    </p>
+                </div>
+
+                <div class="verdict-meta-col">
+                    <div class="source-tag" id="resSourceTag">Nov 20 Reading</div>
+                    <div class="confidence-line">
+                        <span id="resKnnQuick">5/5 k-NN match · 98% confidence</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEVEL 2: VISUAL PROOF (2 Balanced Pillars) -->
+            <section class="pillars-split">
+
+                <!-- Pillar A: Cellular Membrane State -->
+                <div class="surface-card">
+                    <div class="card-head">
+                        <div>
+                            <div class="eyebrow">CELLULAR STRUCTURE</div>
+                            <h3 class="card-title">Membrane Integrity</h3>
+                        </div>
+                        <span class="state-chip" id="cellStateChip">Intact</span>
+                    </div>
+
+                    <div class="lattice-stage">
+                        <canvas id="cellularCanvas"></canvas>
+                        <div class="floating-pill">
+                            <button class="icon-btn active" id="btnToggleRotate" title="Auto-rotate">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
+                                </svg>
+                            </button>
+                            <button class="icon-btn" id="btnToggleSlice" title="Cross-section slice">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="m4.93 4.93 14.14 14.14" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="metrics-trio">
+                        <div class="metric-tile">
+                            <span class="metric-label">Cp @ 1 kHz</span>
+                            <span class="metric-value" id="valCp">2.35 nF</span>
+                        </div>
+                        <div class="metric-tile">
+                            <span class="metric-label">Rp @ 1 kHz</span>
+                            <span class="metric-value" id="valRp">18.1 kΩ</span>
+                        </div>
+                        <div class="metric-tile">
+                            <span class="metric-label">Cell Turgor</span>
+                            <span class="metric-value" id="valTurgor">94%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar B: Bio-Impedance Frequency Fingerprint -->
+                <div class="surface-card">
+                    <div class="card-head">
+                        <div>
+                            <div class="eyebrow">ELECTRICAL FINGERPRINT</div>
+                            <h3 class="card-title">Frequency Dispersion</h3>
+                        </div>
+                        <span class="ratio-pill">1k / 100k Ratio: <strong id="valRatio">4.0×</strong></span>
+                    </div>
+
+                    <p class="card-caption">
+                        Low frequencies (1–5 kHz) react strongly to membrane breakdown, while 100 kHz shifts far less.
+                        Staying inside the green band indicates fresh tissue.
+                    </p>
+
+                    <div class="ribbon-stage">
+                        <svg id="ribbonSvg" viewBox="0 0 560 220" width="100%" height="100%"></svg>
+                        <div class="chart-tooltip" id="ribbonTooltip"></div>
+                    </div>
+
+                    <div class="legend-row">
+                        <span class="leg-item"><i class="leg-swatch env"></i> Fresh Baseline Zone</span>
+                        <span class="leg-item"><i class="leg-swatch cur"></i> Scanned Sample</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- LEVEL 3: PROGRESSIVE DISCLOSURE (Deep technical proof only when asked) -->
+            <section class="disclosure-stack">
+
+                <!-- Disclosure 1: k-NN Proof -->
+                <div class="disclosure-card" id="discKnn">
+                    <button class="disclosure-trigger" aria-expanded="false" data-target="panelKnn">
+                        <div class="trigger-left">
+                            <span class="trigger-title">How the k-NN model classified this reading</span>
+                            <span class="trigger-sub" id="discKnnSub">Matched against 232 normalized frequency sweeps (k
+                                = 5)</span>
+                        </div>
+                        <span class="trigger-chevron">▾</span>
+                    </button>
+                    <div class="disclosure-panel" id="panelKnn">
+                        <div class="disclosure-inner knn-split">
+                            <div class="knn-canvas-box">
+                                <canvas id="knnCanvas"></canvas>
+                            </div>
+                            <div class="knn-neighbors-box">
+                                <div class="knn-controls-row">
+                                    <span class="section-label" style="margin:0;">Nearest Neighbors</span>
+                                    <div class="k-switch" id="kSwitch">
+                                        <button class="k-btn" data-k="3">k=3</button>
+                                        <button class="k-btn active" data-k="5">k=5</button>
+                                        <button class="k-btn" data-k="7">k=7</button>
+                                    </div>
+                                </div>
+                                <div class="neighbors-list" id="neighborsList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disclosure 2: 14-Day Decay Timeline Explorer -->
+                <div class="disclosure-card" id="discTimeline">
+                    <button class="disclosure-trigger" aria-expanded="false" data-target="panelTimeline">
+                        <div class="trigger-left">
+                            <span class="trigger-title">Explore 14-day decay progression</span>
+                            <span class="trigger-sub">Scrub Day 0 → Day 14 or inspect the 10-band decay matrix</span>
+                        </div>
+                        <span class="trigger-chevron">▾</span>
+                    </button>
+                    <div class="disclosure-panel" id="panelTimeline">
+                        <div class="disclosure-inner timeline-inner">
+                            <div class="scrubber-row">
+                                <div class="scrubber-readout">
+                                    <span class="metric-label">SIMULATED AGE</span>
+                                    <strong id="simDayLabel">Day 0.0</strong>
+                                </div>
+                                <input type="range" min="0" max="14" step="0.5" value="0" class="clean-range"
+                                    id="simSlider">
+                                <div class="real-anchors">
+                                    <button class="anchor-pill" data-day="0">20/11</button>
+                                    <button class="anchor-pill" data-day="3">23/11</button>
+                                    <button class="anchor-pill" data-day="5">25/11</button>
+                                    <button class="anchor-pill" data-day="6">26/11</button>
+                                </div>
+                            </div>
+                            <div class="matrix-wrap">
+                                <div class="matrix-grid" id="matrixGrid"></div>
+                                <div class="matrix-axis" id="matrixAxis"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <script src="grape_dataset.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

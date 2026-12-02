@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terrasense VITA — Produce Bio-Impedance Diagnostic Console</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-canvas: #FAF8F5;
+            --bg-surface: #FFFFFF;
+            --bg-surface-soft: #F5F3EF;
+            --bg-dark: #141518;
+            
+            --text-dark: #161618;
+            --text-muted: #64646E;
+            --text-subtle: #9898A4;
+            --text-light: #F4F4F6;
+            
+            --accent-green: #10B981;
+            --accent-green-soft: #E8F5E9;
+            --accent-amber: #F59E0B;
+            --accent-amber-soft: #FEF3C7;
+            --accent-crimson: #EF4444;
+            --accent-crimson-soft: #FEE2E2;
+            --accent-orange: #EA580C;
+            
+            --border-hairline: rgba(0, 0, 0, 0.06);
+            --border-subtle: rgba(0, 0, 0, 0.09);
+            
+            --font-serif: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --radius-sm: 10px;
+            --radius-md: 18px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            
+            --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+            --shadow-float: 0 16px 40px -6px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Bar */
+        header.top-nav {
+            height: 68px;
+            padding: 0 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-hairline);
+            background: rgba(250, 248, 245, 0.88);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: baseline;
+            gap: 1.5rem;
+        }
+
+        .brand-title {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            letter-spacing: -0.02em;
+            color: var(--text-dark);
+        }
+
+        .brand-sub {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .hardware-telemetry {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            background: var(--accent-green-soft);
+            color: #14532D;
+            font-size: 0.72rem;
+            font-weight: 500;
+            border: 1px solid rgba(20, 83, 45, 0.15);
+        }
+
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.85); }
+        }
+
+        .btn-sweep {
+            background: var(--text-dark);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: var(--radius-full);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-sweep:hover {
+            background: #27272A;
+            transform: translateY(-1px);
+        }
+
+        /* Content Container */
+        .page-container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 2.25rem 2.5rem 8rem 2.5rem;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2.25rem;
+        }
+
+        /* ==========================================================================
+           1. HERO ASSESSMENT BANNER (The Verdict & Score as Focal Centerpiece)
+           ========================================================================== */
+        .hero-assessment-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem 2.75rem;
+            box-shadow: var(--shadow-card);
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 3.5rem;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-assessment-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: var(--accent-green);
+            transition: background 0.4s ease;
+        }
+
+        /* Score Display (Big, Proud, Welcoming) */
+        .hero-score-block {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .score-huge {
+            font-family: var(--font-mono);
+            font-size: 5.5rem;
+            font-weight: 700;
+            line-height: 0.9;
+            color: var(--text-dark);
+            letter-spacing: -0.04em;
+        }
+
+        .score-sub {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .score-total {
+            font-family: var(--font-mono);
+            font-size: 1.35rem;
+            color: var(--text-subtle);
+            font-weight: 500;
+        }
+
+        .score-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        /* Middle Narrative & Recommendation */
+        .hero-narrative {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            max-width: 680px;
+        }
+
+        .hero-tag-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hero-grade-badge {
+            font-family: var(--font-serif);
+            font-size: 2.1rem;
+            font-weight: 500;
+            color: var(--accent-green);
+            line-height: 1;
+            letter-spacing: -0.01em;
+            transition: color 0.4s ease;
+        }
+
+        .hero-tier-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.03em;
+        }
+
+        .hero-logistics-text {
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+        }
+
+        .hero-logistics-text strong {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* k-NN Consensus Indicator */
+        .hero-knn-status {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+            text-align: right;
+            padding-left: 2rem;
+            border-left: 1px solid var(--border-hairline);
+        }
+
+        .knn-badge-chip {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            background: var(--bg-surface-soft);
+            border: 1px solid var(--border-hairline);
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            color: var(--text-dark);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .knn-metric-text {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-subtle);
+        }
+
+        /* ==========================================================================
+           2. THE TWO PILLARS (Spacious 2-Column Split: Biology vs Spectroscopy)
+           ========================================================================== */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: 500px 1fr;
+            gap: 2.25rem;
+            align-items: stretch;
+        }
+
+        .pillar-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pillar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .eyebrow-text {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--text-subtle);
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+        }
+
+        .pillar-title {
+            font-family: var(--font-serif);
+            font-size: 1.85rem;
+            font-weight: 500;
+            letter-spacing: -0.015em;
+            color: var(--text-dark);
+            line-height: 1.15;
+        }
+
+        /* Left Pillar: The Cellular Point Cloud (MYDNA Inspired) */
+        .cellular-canvas-stage {
+            width: 100%;
+            height: 380px;
+            background: radial-gradient(circle at center, #FFFFFF 0%, #F6F4F0 100%);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-hairline);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #cellularCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: grab;
+        }
+
+        #cellularCanvas:active {
+            cursor: grabbing;
+        }
+
+        /* Floating Perspective Pill */
+        .glass-pill-controls {
+            position: absolute;
+            bottom: 16px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+            border-radius: var(--radius-full);
+            padding: 4px 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 10;
+        }
+
+        .pill-btn {
+            background: transparent;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .pill-btn:hover {
+            background: rgba(0, 0, 0, 0.06);
+            color: var(--text-dark);
+        }
+
+        .pill-btn.active {
+            background: var(--text-dark);
+            color: #FFFFFF;
+        }
+
+        /* Tissue Vitals Strip */
+        .vitals-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .vital-box {
+            background: var(--bg-surface-soft);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .vital-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+        }
+
+        .vital-value {
+            font-family: var(--font-mono);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Right Pillar: Spectroscopy & NYT Dot Matrix */
+        .spectroscopy-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        /* Clarimol Ribbon Chart */
+        .chart-box {
+            width: 100%;
+            height: 220px;
+            position: relative;
+            margin-top: 0.5rem;
+        }
+
+        .chart-legend {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.75rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed var(--border-hairline);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-indicator {
+            width: 14px;
+            height: 4px;
+            border-radius: 2px;
+        }
+
+        /* NYT Dot Matrix (10 Frequencies × 14 Days) */
+        .nyt-matrix-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .matrix-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .matrix-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .matrix-desc {
+            font-size: 0.78rem;
+            color: var(--text-subtle);
+        }
+
+        .matrix-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+        }
+
+        .matrix-lane {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .matrix-lane-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            width: 50px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .matrix-dots-track {
+            display: flex;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .matrix-cell-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #E5E7EB;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            position: relative;
+        }
+
+        .matrix-cell-dot:hover {
+            transform: scale(1.4);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .matrix-day-scale {
+            display: flex;
+            margin-left: 56px;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--text-subtle);
+        }
+
+        .matrix-day-tick {
+            width: 14px;
+            text-align: center;
+        }
+
+        /* ==========================================================================
+           3. TACTILE TIME MACHINE DOCK (Refined Audio-Scrubber Style)
+           ========================================================================== */
+        footer.dock-scrubber {
+            position: fixed;
+            bottom: 1.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 5rem);
+            max-width: 1120px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(0, 0, 0, 0.08);
+            box-shadow: var(--shadow-float);
+            border-radius: 44px;
+            padding: 0.85rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2.25rem;
+            z-index: 100;
+        }
+
+        .dock-meta {
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .dock-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--text-subtle);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .dock-day-readout {
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.1;
+        }
+
+        .dock-slider-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .time-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 6px;
+            border-radius: 3px;
+            background: #E5E7EB;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .time-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--text-dark);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .time-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: var(--accent-orange);
+        }
+
+        .ticks-bar {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-subtle);
+        }
+
+        .preset-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-preset-pill {
+            background: var(--bg-surface-soft);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-full);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            padding: 5px 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-preset-pill:hover {
+            border-color: var(--text-dark);
+            color: var(--text-dark);
+        }
+
+        .btn-preset-pill.active {
+            background: var(--text-dark);
+            color: #FFFFFF;
+            border-color: var(--text-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         Minimalist Top Bar
+         ========================================== -->
+    <header class="top-nav">
+        <div class="brand-group">
+            <h1 class="brand-title">Terrasense VITA</h1>
+            <span class="brand-sub">Bio-Impedance Intake Diagnostic</span>
+        </div>
+
+        <div class="hardware-telemetry">
+            <div class="status-pill">
+                <span class="pulse-dot"></span>
+                <span>SCIENTIFIC SM6026 ONLINE • 4-WIRE KELVIN</span>
+            </div>
+            <div>SAMPLE: <strong style="color: var(--text-dark);">Grape (Thompson) #GP-2026</strong></div>
+            <button class="btn-sweep" id="btnSweep">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+                <span>RUN SWEEP</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         Main Page Container
+         ========================================== -->
+    <div class="page-container">
+
+        <!-- ==========================================
+             1. HERO ASSESSMENT (Score & Verdict Centerpiece)
+             ========================================== -->
+        <section class="hero-assessment-card" id="heroCard">
+            <!-- Left: Hero Freshness Score -->
+            <div class="hero-score-block">
+                <div class="score-huge" id="heroScore">96</div>
+                <div class="score-sub">
+                    <span class="score-total">/100</span>
+                    <span class="score-label">Freshness Index</span>
+                </div>
+            </div>
+
+            <!-- Center: Executive Commercial Verdict -->
+            <div class="hero-narrative">
+                <div class="hero-tag-row">
+                    <div class="hero-grade-badge" id="heroGrade">GRADE A</div>
+                    <div class="hero-tier-label" id="heroTier">Long-Haul Cold Transit Certified</div>
+                </div>
+                <p class="hero-logistics-text" id="heroLogistics">
+                    Intact membrane stability. Suitable for <strong>Tier-1 Export</strong> or <strong>5–7 days</strong> distribution shelf life without chilling break. Zero ethylene chain risk.
+                </p>
+            </div>
+
+            <!-- Right: k-NN Model Verification -->
+            <div class="hero-knn-status">
+                <div class="knn-badge-chip">
+                    <span style="color: var(--accent-green); font-weight: 700;">●</span>
+                    <span id="knnMatchLabel">5/5 Neighbors: Fresh (Day 0)</span>
+                </div>
+                <div class="knn-metric-text">
+                    Model Confidence: <strong id="knnConfidence" style="color: var(--text-dark);">98.6%</strong> (d = 0.014)
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2. THE TWO PILLARS (Biology vs Spectroscopy)
+             ========================================== -->
+        <section class="pillars-grid">
+
+            <!-- Pillar 1: Cellular Biology Core (MYDNA Inspired) -->
+            <div class="pillar-card">
+                <div class="pillar-header">
+                    <div>
+                        <div class="eyebrow-text">PILLAR 01 / CELL BIOLOGY</div>
+                        <h2 class="pillar-title">Membrane Lattice</h2>
+                    </div>
+                    <span id="latticeTag" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-green); font-weight: 600;">INTACT</span>
+                </div>
+
+                <!-- 3D Cellular Particle Lattice -->
+                <div class="cellular-canvas-stage">
+                    <canvas id="cellularCanvas"></canvas>
+
+                    <!-- Perspective Pills -->
+                    <div class="glass-pill-controls">
+                        <button class="pill-btn active" id="btnRotate" title="Auto-Rotate">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+                        </button>
+                        <button class="pill-btn" id="btnCrossSection" title="Slice Cross Section">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 14.14 14.14"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Vitals Row -->
+                <div class="vitals-row">
+                    <div class="vital-box">
+                        <span class="vital-label">Capacitance</span>
+                        <span class="vital-value" id="valCap">2.35 nF</span>
+                    </div>
+                    <div class="vital-box">
+                        <span class="vital-label">Ionic Barrier</span>
+                        <span class="vital-value" id="valRes">18.1 kΩ</span>
+                    </div>
+                    <div class="vital-box">
+                        <span class="vital-label">Cell Turgor</span>
+                        <span class="vital-value" id="valTurgor" style="color: var(--accent-green);">94%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 2: Spectroscopy & Loss Matrix (Clarimol + NYT Inspired) -->
+            <div class="pillar-card">
+                <div class="pillar-header">
+                    <div>
+                        <div class="eyebrow-text">PILLAR 02 / FREQUENCY DISPERSION</div>
+                        <h2 class="pillar-title">Spectroscopy Response</h2>
+                    </div>
+                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-subtle);">1.0 kHz – 100 kHz</span>
+                </div>
+
+                <div class="spectroscopy-wrap">
+                    <!-- Clarimol Ribbon Chart -->
+                    <div>
+                        <div class="chart-box">
+                            <svg id="ribbonSvg" viewBox="0 0 620 200" width="100%" height="100%"></svg>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-indicator" style="background: rgba(16, 185, 129, 0.25); border: 1px solid rgba(16, 185, 129, 0.5);"></span>
+                                <span>Fresh Safe Envelope</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-indicator" style="background: var(--text-dark);"></span>
+                                <span>Current Batch Sweep</span>
+                            </div>
+                            <div class="legend-item" style="margin-left: auto;">
+                                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-orange); font-weight: 600;">
+                                    Sensitivity Gap: <strong id="valRatio">4.0x</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NYT-Style Dot Matrix -->
+                    <div class="nyt-matrix-section">
+                        <div class="matrix-header-row">
+                            <div class="matrix-title">Multi-Band Decay Distribution</div>
+                            <div class="matrix-desc">14-Day Cellular Resistance Shifts</div>
+                        </div>
+
+                        <div class="matrix-grid" id="matrixGrid"></div>
+                        <div class="matrix-day-scale" id="matrixDayScale"></div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ==========================================
+         3. TACTILE TIME MACHINE DOCK
+         ========================================== -->
+    <footer class="dock-scrubber">
+        <div class="dock-meta">
+            <span class="dock-label">DIAGNOSTIC SCRUBBER</span>
+            <span class="dock-day-readout" id="dockDayText">Day 0.0 (Fresh)</span>
+        </div>
+
+        <div class="dock-slider-wrap">
+            <input type="range" min="0" max="14" step="0.5" value="0" class="time-slider" id="timeSlider">
+            <div class="ticks-bar">
+                <span>Day 0 (Harvest)</span>
+                <span>Day 3 (Transit)</span>
+                <span>Day 6 (Advanced)</span>
+                <span>Day 10 (Spoiled)</span>
+                <span>Day 14</span>
+            </div>
+        </div>
+
+        <div class="preset-group">
+            <button class="btn-preset-pill active" data-day="0">20/11 (Day 0)*</button>
+            <button class="btn-preset-pill" data-day="3">23/11 (Day 3)*</button>
+            <button class="btn-preset-pill" data-day="5">25/11 (Day 5)*</button>
+            <button class="btn-preset-pill" data-day="6">26/11 (Day 6)*</button>
+        </div>
+    </footer>
+
+    <!-- Load Generated Mock Dataset -->
+    <script src="grape_dataset.js"></script>
+
+    <!-- Interactive Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const dataset = (typeof GRAPE_DATASET !== "undefined") ? GRAPE_DATASET : null;
+            const refSample = dataset ? dataset.samples[0] : null;
+
+            // DOM Elements
+            const timeSlider = document.getElementById("timeSlider");
+            const dockDayText = document.getElementById("dockDayText");
+            const presetPills = document.querySelectorAll(".btn-preset-pill");
+
+            const heroCard = document.getElementById("heroCard");
+            const heroScore = document.getElementById("heroScore");
+            const heroGrade = document.getElementById("heroGrade");
+            const heroTier = document.getElementById("heroTier");
+            const heroLogistics = document.getElementById("heroLogistics");
+            const knnMatchLabel = document.getElementById("knnMatchLabel");
+            const knnConfidence = document.getElementById("knnConfidence");
+
+            const valCap = document.getElementById("valCap");
+            const valRes = document.getElementById("valRes");
+            const valTurgor = document.getElementById("valTurgor");
+            const valRatio = document.getElementById("valRatio");
+            const latticeTag = document.getElementById("latticeTag");
+
+            let currentDay = 0.0;
+            let isSweepRunning = false;
+
+            // ==========================================
+            // 1. Cellular Canvas (3D Organic Particles)
+            // ==========================================
+            const canvas = document.getElementById("cellularCanvas");
+            const ctx = canvas.getContext("2d");
+            let cw, ch;
+
+            function resizeCanvas() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                canvas.width = rect.width * window.devicePixelRatio;
+                canvas.height = rect.height * window.devicePixelRatio;
+                cw = rect.width;
+                ch = rect.height;
+                ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            }
+            resizeCanvas();
+            window.addEventListener("resize", resizeCanvas);
+
+            const PARTICLE_COUNT = 160;
+            const particles = [];
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                const r = 72 + (Math.random() - 0.5) * 14;
+                particles.push({
+                    baseX: r * Math.sin(phi) * Math.cos(theta),
+                    baseY: r * Math.sin(phi) * Math.sin(theta),
+                    baseZ: r * Math.cos(phi),
+                    driftX: (Math.random() - 0.5) * 2.2,
+                    driftY: (Math.random() - 0.5) * 2.2,
+                    driftZ: (Math.random() - 0.5) * 2.2
+                });
+            }
+
+            let angleY = 0, angleX = 0.2;
+            let isDragging = false, lastX = 0, lastY = 0;
+
+            canvas.addEventListener("mousedown", (e) => {
+                isDragging = true;
+                lastX = e.clientX; lastY = e.clientY;
+            });
+            window.addEventListener("mouseup", () => isDragging = false);
+            window.addEventListener("mousemove", (e) => {
+                if (!isDragging) return;
+                angleY += (e.clientX - lastX) * 0.01;
+                angleX += (e.clientY - lastY) * 0.01;
+                lastX = e.clientX; lastY = e.clientY;
+            });
+
+            function renderLattice() {
+                ctx.clearRect(0, 0, cw, ch);
+                angleY += 0.004;
+
+                const decayProg = currentDay / 14; // 0 to 1
+
+                // Color shift: Emerald -> Amber -> Crimson
+                let r, g, b;
+                if (decayProg < 0.5) {
+                    const p = decayProg * 2;
+                    r = Math.round(16 + p * (245 - 16));
+                    g = Math.round(185 + p * (158 - 185));
+                    b = Math.round(129 + p * (11 - 129));
+                } else {
+                    const p = (decayProg - 0.5) * 2;
+                    r = Math.round(245 + p * (239 - 245));
+                    g = Math.round(158 + p * (68 - 158));
+                    b = Math.round(11 + p * (68 - 11));
+                }
+
+                const transformed = particles.map(p => {
+                    const disp = decayProg * 75;
+                    const bx = p.baseX + p.driftX * disp;
+                    const by = p.baseY + p.driftY * disp;
+                    const bz = p.baseZ + p.driftZ * disp;
+
+                    let x1 = bx * Math.cos(angleY) + bz * Math.sin(angleY);
+                    let z1 = -bx * Math.sin(angleY) + bz * Math.cos(angleY);
+                    let y2 = by * Math.cos(angleX) - z1 * Math.sin(angleX);
+                    let z2 = by * Math.sin(angleX) + z1 * Math.cos(angleX);
+
+                    const scale = 300 / (300 + z2);
+                    return {
+                        x: cw / 2 + x1 * scale,
+                        y: ch / 2 + y2 * scale,
+                        z: z2,
+                        scale: Math.max(0.2, scale),
+                        alpha: (z2 + 100) / 200
+                    };
+                });
+
+                transformed.sort((a, b) => b.z - a.z);
+
+                // Membrane web lines if fresh
+                if (decayProg < 0.5) {
+                    ctx.beginPath();
+                    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${0.12 * (1 - decayProg * 2)})`;
+                    ctx.lineWidth = 0.8;
+                    for (let i = 0; i < transformed.length; i += 3) {
+                        for (let j = i + 1; j < Math.min(i + 4, transformed.length); j++) {
+                            const d = Math.hypot(transformed[i].x - transformed[j].x, transformed[i].y - transformed[j].y);
+                            if (d < 38) {
+                                ctx.moveTo(transformed[i].x, transformed[i].y);
+                                ctx.lineTo(transformed[j].x, transformed[j].y);
+                            }
+                        }
+                    }
+                    ctx.stroke();
+                }
+
+                // Render particles
+                transformed.forEach(p => {
+                    const radius = (2.2 + Math.sin(p.z * 0.05)) * p.scale;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, Math.max(1.2, radius), 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${Math.max(0.25, p.alpha)})`;
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(renderLattice);
+            }
+            renderLattice();
+
+            // ==========================================
+            // 2. Clarimol Ribbon Chart
+            // ==========================================
+            const ribbonSvg = document.getElementById("ribbonSvg");
+            function updateRibbon(reading) {
+                if (!reading) return;
+                const width = 620, height = 180;
+                const padX = 40, padY = 25;
+
+                const minRp = 3, maxRp = 100;
+                const getX = (idx) => padX + (idx / 9) * (width - padX * 2);
+                const getY = (val) => height - padY - ((val - minRp) / (maxRp - minRp)) * (height - padY * 2);
+
+                const freshMin = [14, 13, 12, 11.5, 11, 10.5, 10, 9.8, 9.5, 3.8];
+                const freshMax = [22, 21, 20, 19, 18.5, 18, 17.5, 17, 16.5, 5.5];
+
+                let envPath = `M ${getX(0)} ${getY(freshMin[0])}`;
+                for (let i = 1; i < 10; i++) envPath += ` L ${getX(i)} ${getY(freshMin[i])}`;
+                for (let i = 9; i >= 0; i--) envPath += ` L ${getX(i)} ${getY(freshMax[i])}`;
+                envPath += " Z";
+
+                let samplePath = "";
+                reading.rp_kOhm.forEach((rp, i) => {
+                    const x = getX(i), y = getY(rp);
+                    samplePath += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+                });
+
+                ribbonSvg.innerHTML = `
+                    <line x1="${padX}" y1="${getY(20)}" x2="${width - padX}" y2="${getY(20)}" stroke="#F0EFE9" stroke-width="1" />
+                    <line x1="${padX}" y1="${getY(50)}" x2="${width - padX}" y2="${getY(50)}" stroke="#F0EFE9" stroke-width="1" />
+                    <line x1="${padX}" y1="${getY(80)}" x2="${width - padX}" y2="${getY(80)}" stroke="#F0EFE9" stroke-width="1" />
+                    
+                    <path d="${envPath}" fill="rgba(16, 185, 129, 0.14)" stroke="rgba(16, 185, 129, 0.35)" stroke-width="1" />
+                    <path d="${samplePath}" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                    ${reading.rp_kOhm.map((rp, i) => `
+                        <circle cx="${getX(i)}" cy="${getY(rp)}" r="3.5" fill="#18181B" stroke="#FAF8F5" stroke-width="1.5" />
+                    `).join("")}
+
+                    <text x="${getX(0)}" y="${height - 6}" font-family="JetBrains Mono" font-size="9" fill="#9898A4" text-anchor="middle">1kHz</text>
+                    <text x="${getX(4)}" y="${height - 6}" font-family="JetBrains Mono" font-size="9" fill="#9898A4" text-anchor="middle">3kHz</text>
+                    <text x="${getX(8)}" y="${height - 6}" font-family="JetBrains Mono" font-size="9" fill="#9898A4" text-anchor="middle">5kHz</text>
+                    <text x="${getX(9)}" y="${height - 6}" font-family="JetBrains Mono" font-size="9" fill="#9898A4" text-anchor="middle">100k</text>
+
+                    <text x="${padX - 8}" y="${getY(20) + 3}" font-family="JetBrains Mono" font-size="9" fill="#9898A4" text-anchor="end">20k</text>
+                    <text x="${padX - 8}" y="${getY(50) + 3}" font-family="JetBrains Mono" font-size="9" fill="#9898A4" text-anchor="end">50k</text>
+                    <text x="${padX - 8}" y="${getY(80) + 3}" font-family="JetBrains Mono" font-size="9" fill="#9898A4" text-anchor="end">80k</text>
+                `;
+            }
+
+            // ==========================================
+            // 3. NYT Dot Matrix
+            // ==========================================
+            const matrixGrid = document.getElementById("matrixGrid");
+            const matrixDayScale = document.getElementById("matrixDayScale");
+            const freqLabels = ["1.0k", "2.0k", "3.0k", "4.0k", "5.0k", "100k"];
+            const freqIndices = [0, 2, 4, 6, 8, 9];
+
+            function initMatrix() {
+                if (!refSample) return;
+                matrixGrid.innerHTML = "";
+
+                freqIndices.forEach((fIdx, row) => {
+                    const lane = document.createElement("div");
+                    lane.className = "matrix-lane";
+
+                    const label = document.createElement("div");
+                    label.className = "matrix-lane-label";
+                    label.textContent = freqLabels[row];
+                    lane.appendChild(label);
+
+                    const track = document.createElement("div");
+                    track.className = "matrix-dots-track";
+
+                    refSample.readings.forEach((r, col) => {
+                        const dot = document.createElement("div");
+                        dot.className = "matrix-cell-dot";
+                        
+                        const rp = r.rp_kOhm[fIdx];
+                        let bg = "#10B981";
+                        if (rp > 30 && rp <= 55) bg = "#F59E0B";
+                        else if (rp > 55) bg = "#EA580C";
+                        if (rp > 75) bg = "#DC2626";
+
+                        dot.style.background = bg;
+                        dot.style.opacity = (col % 2 === 0) ? "0.9" : "0.55";
+
+                        dot.addEventListener("click", () => {
+                            timeSlider.value = r.day;
+                            updateDashboard(r.day);
+                        });
+
+                        track.appendChild(dot);
+                    });
+
+                    lane.appendChild(track);
+                    matrixGrid.appendChild(lane);
+                });
+
+                matrixDayScale.innerHTML = "";
+                refSample.readings.forEach((r, idx) => {
+                    const tick = document.createElement("div");
+                    tick.className = "matrix-day-tick";
+                    tick.textContent = (idx % 4 === 0) ? `D${Math.floor(r.day)}` : "·";
+                    matrixDayScale.appendChild(tick);
+                });
+            }
+            initMatrix();
+
+            // ==========================================
+            // Main Update Controller
+            // ==========================================
+            function updateDashboard(day) {
+                currentDay = parseFloat(day);
+                dockDayText.textContent = `Day ${currentDay.toFixed(1)} (${getPhase(currentDay)})`;
+
+                if (!refSample) return;
+
+                let reading = refSample.readings.reduce((prev, curr) => {
+                    return Math.abs(curr.day - currentDay) < Math.abs(prev.day - currentDay) ? curr : prev;
+                });
+
+                // Update Hero Verdict
+                updateHero(currentDay, reading.freshness_score);
+
+                // Update Vitals
+                valCap.textContent = `${reading.cp_nF[0].toFixed(2)} nF`;
+                valRes.textContent = `${reading.rp_kOhm[0].toFixed(1)} kΩ`;
+
+                const turgor = Math.max(8, Math.round(98 - (currentDay / 14) * 88));
+                valTurgor.textContent = `${turgor}%`;
+                valTurgor.style.color = turgor > 60 ? "var(--accent-green)" : (turgor > 30 ? "var(--accent-amber)" : "var(--accent-crimson)");
+
+                const ratio = (reading.rp_kOhm[0] / reading.rp_kOhm[9]).toFixed(1);
+                valRatio.textContent = `${ratio}x`;
+
+                // Lattice Tag
+                if (currentDay <= 1.5) {
+                    latticeTag.textContent = "INTACT";
+                    latticeTag.style.color = "var(--accent-green)";
+                } else if (currentDay <= 5) {
+                    latticeTag.textContent = "MICRO-LEAK";
+                    latticeTag.style.color = "var(--accent-amber)";
+                } else {
+                    latticeTag.textContent = "RUPTURED";
+                    latticeTag.style.color = "var(--accent-crimson)";
+                }
+
+                // Ribbon Chart
+                updateRibbon(reading);
+
+                // Sync Preset Buttons
+                presetPills.forEach(pill => {
+                    const pDay = parseFloat(pill.dataset.day);
+                    pill.classList.toggle("active", Math.abs(pDay - currentDay) < 0.25);
+                });
+            }
+
+            function getPhase(day) {
+                if (day <= 1.5) return "Fresh";
+                if (day <= 3.0) return "Good";
+                if (day <= 5.0) return "Early Decay";
+                if (day <= 8.0) return "Moderate";
+                if (day <= 11.0) return "Severe";
+                return "Spoiled";
+            }
+
+            function updateHero(day, score) {
+                heroScore.textContent = score;
+
+                if (day <= 2.0) {
+                    heroGrade.textContent = "GRADE A";
+                    heroGrade.style.color = "var(--accent-green)";
+                    heroTier.textContent = "Long-Haul Cold Transit Certified";
+                    heroLogistics.innerHTML = `Intact membrane stability. Suitable for <strong>Tier-1 Export</strong> or <strong>5–7 days</strong> distribution shelf life without chilling break. Zero ethylene chain risk.`;
+                    heroCard.style.setProperty("--accent-current", "var(--accent-green)");
+                    knnMatchLabel.textContent = "5/5 Neighbors: Fresh (Day 0)";
+                    knnConfidence.textContent = "98.6%";
+                } else if (day <= 5.0) {
+                    heroGrade.textContent = "GRADE B";
+                    heroGrade.style.color = "var(--accent-amber)";
+                    heroTier.textContent = "Priority Local Distribution Only";
+                    heroLogistics.innerHTML = `<strong>First-To-Decay Priority Routing.</strong> Divert immediately to short-haul retail. Cellular leakage initiated. Shelf-life remaining: <strong>~2 Days</strong>.`;
+                    knnMatchLabel.textContent = "4/5 Neighbors: Early Decay (Day 3–5)";
+                    knnConfidence.textContent = "91.2%";
+                } else {
+                    heroGrade.textContent = "QUARANTINE";
+                    heroGrade.style.color = "var(--accent-crimson)";
+                    heroTier.textContent = "Critical Pallet Rejection Alert";
+                    heroLogistics.innerHTML = `<strong>Immediate Bulk Discard.</strong> Catastrophic membrane rupture confirmed. High ethylene emission threat to adjacent produce pallets.`;
+                    knnMatchLabel.textContent = "5/5 Neighbors: Advanced Rot (Day 6+)";
+                    knnConfidence.textContent = "99.1%";
+                }
+            }
+
+            // Slider Listener
+            timeSlider.addEventListener("input", (e) => {
+                updateDashboard(e.target.value);
+            });
+
+            // Preset Buttons
+            presetPills.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const day = parseFloat(btn.dataset.day);
+                    timeSlider.value = day;
+                    updateDashboard(day);
+                });
+            });
+
+            // Sweep Simulation
+            const btnSweep = document.getElementById("btnSweep");
+            btnSweep.addEventListener("click", () => {
+                if (isSweepRunning) return;
+                isSweepRunning = true;
+                btnSweep.disabled = true;
+                btnSweep.innerHTML = `<span>MEASURING (1k → 100k)...</span>`;
+
+                let step = 0;
+                const interval = setInterval(() => {
+                    step += 0.5;
+                    const simDay = (currentDay + 0.5) % 7;
+                    timeSlider.value = simDay;
+                    updateDashboard(simDay);
+
+                    if (step >= 3) {
+                        clearInterval(interval);
+                        isSweepRunning = false;
+                        btnSweep.disabled = false;
+                        btnSweep.innerHTML = `
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            <span>RUN SWEEP</span>
+                        `;
+                    }
+                }, 300);
+            });
+
+            // Initial Launch
+            updateDashboard(0);
+        });
+    </script>
+</body>
+</html>
