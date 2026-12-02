@@ -356,17 +356,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const T11_XS = [94, 267, 440, 613, 786];
   const T11_BASE_Y = 204, T11_H = 158;
   let t11Key = "t1", t11Day = 1;
+  let t11Key = "t1", t11Day = null;
 
   function renderT11Tip() {
+    if (t11Day === null) {
+      $("t11Tip").style.opacity = "0";
+      $("t11ActiveGuide").style.opacity = "0";
+      document.querySelectorAll(".t11-cday").forEach((el) => el.classList.remove("on"));
+      return;
+    }
     const d = TOMATO_DATA[t11Key];
     const x = T11_XS[t11Day];
     $("t11ActiveGuide").setAttribute("x1", x);
     $("t11ActiveGuide").setAttribute("x2", x);
+    $("t11ActiveGuide").style.opacity = "0.45";
     $("t11TipTitle").textContent = `DAY ${t11Day + 1} · ${d.name}`;
     $("t11TipVals").textContent = `Cₚ ${d.cp[t11Day].toFixed(1)} pF · Rₚ ${d.rp[t11Day].toFixed(1)} kΩ`;
     const tipX = t11Day >= 3 ? x - 192 : x + 14;
     const tipY = t11Day === 0 ? 118 : (t11Day === 4 ? 122 : 138);
     $("t11Tip").setAttribute("transform", `translate(${tipX}, ${tipY})`);
+    $("t11Tip").style.opacity = "1";
     document.querySelectorAll(".t11-cday").forEach((el, idx) => el.classList.toggle("on", idx === t11Day));
   }
 
@@ -437,6 +446,8 @@ document.addEventListener("DOMContentLoaded", () => {
     r.addEventListener("mouseenter", () => { t11Day = Number(r.dataset.day); renderT11Tip(); });
     r.addEventListener("click", () => { t11Day = Number(r.dataset.day); renderT11Tip(); });
   });
+  $("t11Svg").addEventListener("mouseleave", () => { t11Day = null; renderT11Tip(); });
+  $("t11Circles").addEventListener("mouseleave", () => { t11Day = null; renderT11Tip(); });
   $("t11Btn1").addEventListener("click", () => renderTomato11("t1"));
   $("t11Btn2").addEventListener("click", () => renderTomato11("t2"));
   $("t11RawBtn").addEventListener("click", () => {
@@ -570,6 +581,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
   const G13_X0 = 92, G13_SPAN = 696, G13_BASE = 202, G13_H = 156;
   let g13Idx = 2;
+  let g13Idx = null;
 
   function renderGrape13() {
     const dyn = $("g13Dynamic");
@@ -587,6 +599,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let out = "";
     pts.forEach((p, i) => {
       const isOn = i === g13Idx;
+      const isOn = g13Idx !== null && i === g13Idx;
       out += `<line x1="${p.x}" y1="30" x2="${p.x}" y2="${G13_BASE}" stroke="${isOn ? "#231A14" : "#E6DEC8"}" stroke-width="${isOn ? 1.3 : 1}" stroke-dasharray="${isOn ? "3 3" : "2 3"}" opacity="${isOn ? 0.55 : 1}"/>`;
       const xOff = i === 0 ? -12 : (i === 1 ? 10 : 0);
       out += `<text x="${p.x + xOff}" y="220" text-anchor="middle" font-size="9.2" font-weight="${isOn ? "700" : "600"}" fill="${isOn ? "#231A14" : "#6B5E54"}">${p.lbl}</text>`;
@@ -599,6 +612,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     pts.forEach((p, i) => {
       const r = i === g13Idx ? 5.6 : 4.2;
+      const isOn = g13Idx !== null && i === g13Idx;
+      const r = isOn ? 5.6 : 4.2;
       out += `<circle cx="${p.x}" cy="${p.yCp}" r="${r}" fill="#B94A2C" stroke="#FBF7F0" stroke-width="1.8"/>`;
       out += `<circle cx="${p.x}" cy="${p.yRp}" r="${r}" fill="#3E5C47" stroke="#FBF7F0" stroke-width="1.8"/>`;
       out += `<rect class="g13-hit" data-i="${i}" x="${p.x - 28}" y="20" width="56" height="218" fill="transparent" style="cursor:pointer;"/>`;
@@ -611,12 +626,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const tipX = g13Idx >= 4 ? cur.x - 248 : Math.min(568, cur.x + 14);
     const tipY = g13Idx <= 1 ? 142 : (g13Idx === 5 ? 142 : 144);
     $("g13Tip").setAttribute("transform", `translate(${tipX}, ${tipY})`);
+    if (g13Idx === null) {
+      $("g13Tip").style.opacity = "0";
+    } else {
+      const cur = pts[g13Idx];
+      $("g13TipTitle").textContent = `${cur.lbl} · DAY ${cur.day}`;
+      $("g13TipVals").textContent = `Cₚ ${cur.cp.toFixed(1)} pF · Rₚ ${cur.rp.toFixed(1)} kΩ · |Z| ${cur.z.toFixed(1)} kΩ`;
+      const tipX = g13Idx >= 4 ? cur.x - 248 : Math.min(568, cur.x + 14);
+      const tipY = g13Idx <= 1 ? 142 : (g13Idx === 5 ? 142 : 144);
+      $("g13Tip").setAttribute("transform", `translate(${tipX}, ${tipY})`);
+      $("g13Tip").style.opacity = "1";
+    }
 
     dyn.querySelectorAll(".g13-hit").forEach((el) => {
       el.addEventListener("mouseenter", () => { g13Idx = Number(el.dataset.i); renderGrape13(); });
       el.addEventListener("click", () => { g13Idx = Number(el.dataset.i); renderGrape13(); });
     });
   }
+  $("g13Svg").addEventListener("mouseleave", () => { g13Idx = null; renderGrape13(); });
 
   $("g13RawBtn").addEventListener("click", () => {
     const showRaw = !$("g13RawView").classList.contains("on");
