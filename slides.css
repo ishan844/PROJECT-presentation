@@ -316,6 +316,7 @@ h2 { font-size: clamp(1.9rem, 3.5vw, 3.1rem); }
 .t11-infoview.on { display: flex; }
 .t11-svg { width: 100%; height: auto; max-height: 41vh; display: block; background: rgba(251, 247, 240, 0.55); border-radius: 10px; border: 1px solid #EFE8DA; }
 #t11CpArea, #t11CpLine, #t11RpLine, #t11Band, #t11BandLbl { transition: all 340ms var(--ease-out); }
+#t11Tip, #t11ActiveGuide, #g13Tip { pointer-events: none; transition: opacity 160ms ease; }
 .t11-lower { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.8vw; align-items: stretch; padding-top: 0.6vh; border-top: 1px solid #EFE8DA; }
 .t11-circles-wrap { display: flex; flex-direction: column; justify-content: space-between; gap: 0.8vh; }
 .t11-strip-lbl { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
